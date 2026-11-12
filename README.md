@@ -9,7 +9,7 @@
 
 ## 系列总览
 
-### Masterpiece · 典藏大师系列（6 款全新）
+### Masterpiece · 典藏大师系列（6 款）
 
 > 融合现代前沿视觉风格与高品质西文排版字体，专为沉浸式专业创作设计，配属 `custom-fonts/` 本地专属字体集。
 
@@ -17,7 +17,7 @@
 |----------|----------|----------|--------------|--------------|
 | Cyberpunk Neon | `cyberpunk-neon.css` | 赛博极客 · 荒坂机能霓虹 | Audiowide / Orbitron / JetBrains Mono | 未来科技感、高对比黑黄与霓虹青荧光配色、HUD 刻度与机能切角 |
 | Kyoto Paper | `kyoto-paper.css` | 京都纸镜 · 和风禅茶与云烟素砚 | Cormorant Garamond / JetBrains Mono | 日式和纸温润质感、茶墨内敛风、静谧典雅排版与纸张肌理沉浸感 |
-| Obsidian Gold | `obsidian-gold.css` | 黑曜帝廷 · 典藏黑金与古法金箔 | Cinzel Decorative / Cormorant Garamond | 奢华暗黑鎏金质感、金箔描边光晕、古典衬线与黑曜岩层次 |
+| Obsidian Gold | `obsidian-gold.css` | 黑曜金境 · 奢华极简主义 | SF Pro / JetBrains Mono | 沉浸式暗黑黑曜岩底色、精密腕表级香槟金点缀、洗练现代无衬线排版与哑光质感卡片 |
 | Spatial Aurora | `spatial-aurora.css` | 空间极光 · VisionOS 琉璃 | Syne / Space Grotesk / JetBrains Mono | 空间计算琉璃拟态、高斯模糊悬浮层级与动态极光柔光渐变 |
 | Synthwave Retro | `synthwave-retro.css` | 合成浪潮 · 1984 迈阿密日落霓虹 | Righteous / Audiowide / JetBrains Mono | 复古蒸汽波、1984 迈阿密日落紫粉金渐变、网格光栅与复古打字机感 |
 | Pure Cobalt | `pure-cobalt.css` | 纯粹钴蓝 · 极简未来工作台 | JetBrains Mono / SF Pro | 纯净极简白底、标志性皇家钴蓝点缀、微蓝调悬浮卡片、居中胶囊徽标与高质感暗黑代码块 |
@@ -114,8 +114,8 @@ Linux 遵循 `XDG_CONFIG_HOME`（未设置时使用 `~/.config`）。如需指�
 - **VLOOK Liquid Pro 防眩晕舒缓光影动画**：全面重构流光与渐变帧率曲线，降低刺眼的高饱和频闪，引入高斯光晕散射与微呼吸阻尼动效，既保留灵动的光影质感，又大幅减轻长时间高强度阅读与写作时的视疲劳。
 
 ### Masterpiece 系列 — 典藏质感
-- **六大顶级美学流派**：未来赛博机能（`cyberpunk-neon.css`）、日式枯山水禅茶和纸（`kyoto-paper.css`）、皇家古法黑曜金箔（`obsidian-gold.css`）、苹果空间计算琉璃（`spatial-aurora.css`）、1984 迈阿密蒸汽波（`synthwave-retro.css`）、纯粹极简未来工作台（`pure-cobalt.css`）。
-- **专属本地字体集（custom-fonts）**：集成 11 款精选现代西文及专业代码字体（JetBrains Mono, Cormorant Garamond, Audiowide, Orbitron, Righteous, Cinzel Decorative, Syne, Space Grotesk, Share Tech Mono），纯本地文件直读，无需联网亦无需在操作系统中全局安装字体即可完美呈现。
+- **六大顶级美学流派**：未来赛博机能（`cyberpunk-neon.css`）、日式枯山水禅茶和纸（`kyoto-paper.css`）、黑曜金境奢华极简（`obsidian-gold.css`）、苹果空间计算琉璃（`spatial-aurora.css`）、1984 迈阿密蒸汽波（`synthwave-retro.css`）、纯粹极简未来工作台（`pure-cobalt.css`）。
+- **专属本地字体集（custom-fonts）**：集成 7 款精选现代西文及专业代码字体家族（JetBrains Mono, Cormorant Garamond, Audiowide, Orbitron, Righteous, Syne, Space Grotesk 共 9 款高品质字体文件），纯本地文件直读，无需联网亦无需在操作系统中全局安装字体即可完美呈现。
 
 ### Egoism 系列 — 液态光影
 - **21+ 动画效果**：全局流动背景、四角流光、标题下划线光折射、代码块旋转光边框、代码光泽掠过、链接光轨、引用框扫描线、分割线流光、图片光边框、列表脉冲标记、TOC 滑动光边、页面顶部流光条、液态滚动条、选区光效、元数据呼吸、光粒子漂浮等
@@ -146,7 +146,7 @@ Visonic-Themes/
 ├── themes/                         # 21 个主题（平铺）
 │   ├── cyberpunk-neon.css           # 赛博极客 · 荒坂机能霓虹
 │   ├── kyoto-paper.css              # 京都纸镜 · 和风禅茶与云烟素砚
-│   ├── obsidian-gold.css            # 黑曜帝廷 · 典藏黑金与古法金箔
+│   ├── obsidian-gold.css            # 黑曜金境 · 奢华极简主义
 │   ├── spatial-aurora.css           # 空间极光 · VisionOS 琉璃
 │   ├── synthwave-retro.css          # 合成浪潮 · 1984 迈阿密日落霓虹
 │   ├── pure-cobalt.css              # 纯粹钴蓝 · 极简未来工作台
@@ -165,7 +165,7 @@ Visonic-Themes/
 │   ├── visonic-streamer-sunset.css
 │   ├── visonic-glass-glacier.css
 │   └── visonic-glass-obsidian.css
-├── custom-fonts/                   # Masterpiece 系列专属排版字体集（11 款 TTF）
+├── custom-fonts/                   # Masterpiece 系列专属排版字体集（9 款 TTF）
 └── visonic-fonts/                  # 字体依赖（Egoism 系列需要）
     ├── github-io/
     ├── pages-dev/
@@ -187,7 +187,7 @@ Egoism 系列的特殊字体（如 DingTalk JinBuTi、Smiley Sans 等）通过 `
 开启系统"减少动态效果"（Windows：设置 → 辅助功能 → 视觉效果；macOS：系统设置 → 辅助功能 → 显示 → 减少动态效果），所有主题会自动关闭动画。
 
 **Q：主题在亮色 / 暗色模式间如何切换？**
-Egoism 系列每款主题自动跟随 Typora 的昼夜模式适配；Streamer 与 Masterpiece 系列通过不同的主题文件区分（如 Sakura / Sunset / Kyoto Paper 为浅色暖调，Matrix / Nebula / Cyberpunk Neon / Obsidian Gold 为深色暗调）。
+Egoism 系列每款主题自动跟随 Typora 的昼夜模式适配；Streamer 与 Masterpiece 系列通过不同的主题文件区分（如 Sakura / Sunset / Kyoto Paper / Pure Cobalt 为浅色明亮调，Matrix / Nebula / Cyberpunk Neon / Obsidian Gold / Spatial Aurora / Synthwave Retro 等为深色暗调）。
 
 ## 开发验证
 

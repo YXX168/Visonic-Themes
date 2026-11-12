@@ -4,6 +4,20 @@
  * Inspired by Haute Horlogerie & Space Black Precision Design
  */
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("custom-fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("custom-fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --bg-color: #0c0d10;
   --side-bar-bg-color: #08090b;

@@ -2,6 +2,18 @@
 
 本项目的所有重要变更将记录在此文件中。
 
+## [1.5.1] - 2026-11-12
+
+### 优化与整理 (Documentation & Asset Polish)
+- **文档全面对齐最新版本**：
+  - 更新 `README.md` 中 Obsidian Gold（黑曜金境，`obsidian-gold.css`）风格理念与配套字体描述，彻底清理 1.4.0 遗存的旧版古典衬线（Cinzel Decorative）与黑曜帝廷过时文案。
+  - 完善 FAQ 中关于亮色/暗色主题分类，补充 Pure Cobalt 浅色极简明亮风及深色主题全矩阵。
+  - 规范 Masterpiece 章节标题及目录树中各主题定位与排版字体说明。
+- **字体依赖补全与冗余资产清理**：
+  - 为 `obsidian-gold.css` 与 `pure-cobalt.css` 补齐 `@font-face` 相对路径声明，确保在未安装系统字体的设备上完美离线加载 `custom-fonts/` 专属代码字体。
+  - 为全量 6 款 Masterpiece 典藏主题引入 `JetBrainsMono-Bold.ttf`（粗体代码字体）字重映射。
+  - 移除 `custom-fonts/` 中因历史重构废弃且未被任何主题引用的冗余字体（`CinzelDecorative-Bold.ttf`、`ShareTechMono.ttf`），实现字体资源 100% 引用且包体精简。
+
 ## [1.5.0] - 2026-10-25
 
 ### 新增 (Added)
