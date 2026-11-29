@@ -70,7 +70,7 @@
 2. 双击运行 `一键安装主题.bat`。
 3. 根据提示选择安装方式：
    - `1`：清空并替换 Typora 主题目录（脚本会先自动备份原主题目录）。
-   - `2`：保留现有主题，仅新增/覆盖全量 36 个主题文件（推荐）。
+   - `2`：保留现有主题，仅清理 v1.6.0 前旧命名主题并新增/覆盖全量 36 个主题文件（推荐）。
 4. 重启 Typora。
 
 #### macOS / Linux 用户
@@ -82,7 +82,7 @@ bash install.sh
 ```
 3. 重启 Typora。
 
-脚本会自动复制 `themes/` 下的全量 36 个主题文件（21 款基础主题 + 15 款宽屏变体），并同步 `visonic-fonts/` 与 `custom-fonts/` 专属字体集到 Typora 主题目录。
+脚本会自动清理 v1.6.0 前旧命名的本系列主题文件（不会误删您的其他自定义主题），随后复制 `themes/` 下的全量 36 个主题文件（21 款基础主题 + 15 款宽屏变体），并同步 `visonic-fonts/` 与 `custom-fonts/` 专属字体集到 Typora 主题目录。
 Linux 遵循 `XDG_CONFIG_HOME`（未设置时使用 `~/.config`）。如需指定其他主题目录，可运行 `bash install.sh "/path/to/Typora/themes"`。缺少主题或字体目录的残缺安装包会在写入前中止。
 同时会创建 `github.user.css` 默认主题桥接文件，让 Typora 在默认 GitHub 主题下也自动加载 `streamer-nebula.css`。如需恢复 Typora 原默认样式，删除主题目录中的 `github.user.css` 即可。
 

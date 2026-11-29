@@ -52,7 +52,51 @@ if [ ! -d "${THEME_DIR}" ]; then
     mkdir -p "${THEME_DIR}"
 fi
 
-echo "[1/3] Installing font assets (visonic-fonts & custom-fonts)..."
+echo "[1/4] Cleaning up legacy pre-v1.6.0 theme/font filenames (preserving unrelated user themes)..."
+LEGACY_THEMES=(
+    "cyberpunk-neon.css"
+    "kyoto-paper.css"
+    "obsidian-gold.css"
+    "pure-cobalt.css"
+    "spatial-aurora.css"
+    "synthwave-retro.css"
+    "visonic-egoism-fancy.css"
+    "visonic-egoism-geek.css"
+    "visonic-egoism-hope.css"
+    "visonic-egoism-joint.css"
+    "visonic-egoism-solaris.css"
+    "visonic-egoism-thinking.css"
+    "visonic-glass-glacier.css"
+    "visonic-glass-obsidian.css"
+    "visonic-streamer-ember.css"
+    "visonic-streamer-frost.css"
+    "visonic-streamer-indigo.css"
+    "visonic-streamer-matrix.css"
+    "visonic-streamer-nebula.css"
+    "visonic-streamer-sakura.css"
+    "visonic-streamer-sunset.css"
+)
+LEGACY_FONTS=(
+    "CinzelDecorative-Bold.ttf"
+    "ShareTechMono.ttf"
+)
+CLEANED=0
+for old_css in "${LEGACY_THEMES[@]}"; do
+    if [ -f "${THEME_DIR}/${old_css}" ]; then
+        rm -f "${THEME_DIR}/${old_css}"
+        CLEANED=$((CLEANED + 1))
+    fi
+done
+for old_font in "${LEGACY_FONTS[@]}"; do
+    if [ -f "${THEME_DIR}/custom-fonts/${old_font}" ]; then
+        rm -f "${THEME_DIR}/custom-fonts/${old_font}"
+        CLEANED=$((CLEANED + 1))
+    fi
+done
+echo "      [OK] Cleaned ${CLEANED} legacy files"
+
+echo
+echo "[2/4] Installing font assets (visonic-fonts & custom-fonts)..."
 mkdir -p "${THEME_DIR}/visonic-fonts"
 cp -R "${SCRIPT_DIR}/visonic-fonts/"* "${THEME_DIR}/visonic-fonts/"
 echo "      [OK] Installed visonic-fonts"
@@ -61,7 +105,7 @@ cp -R "${SCRIPT_DIR}/custom-fonts/"* "${THEME_DIR}/custom-fonts/"
 echo "      [OK] Installed custom-fonts"
 
 echo
-echo "[2/3] Installing theme files..."
+echo "[3/4] Installing theme files..."
 COUNT=0
 for f in "${THEME_FILES[@]}"; do
     if [ -f "$f" ]; then
@@ -72,7 +116,7 @@ done
 echo "      [OK] Installed ${COUNT} theme files to ${THEME_DIR}"
 
 echo
-echo "[3/3] Setting default theme bridge (github.user.css)..."
+echo "[4/4] Setting default theme bridge (github.user.css)..."
 DEFAULT_THEME="streamer-nebula"
 DEFAULT_BRIDGE="${THEME_DIR}/github.user.css"
 if [ -f "${THEME_DIR}/${DEFAULT_THEME}.css" ]; then

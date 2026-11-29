@@ -60,7 +60,7 @@ echo   [1] Clean install (Backup and replace theme folder)
 echo       清爽全新安装（自动备份已有主题，清空后全新安装 36 个主题文件：21 款基础主题 + 15 款宽屏版）
 echo.
 echo   [2] Keep existing themes and add/update Visonic themes (Recommended)
-echo       保留现有主题（不删除其他主题，新增并覆盖 36 个主题文件：21 款基础主题 + 15 款宽屏版，推荐）
+echo       保留现有主题（不删除其他自定义主题，自动清理旧命名并更新 36 个主题文件：21 款基础主题 + 15 款宽屏版，推荐）
 echo.
 choice /c 12 /n /m "Type 1 or 2 [输入 1 或 2]: "
 if errorlevel 2 (
@@ -99,10 +99,48 @@ if /i "%INSTALL_MODE%"=="CLEAN" (
     echo [MODE] Keep existing themes and add/update Visonic themes
     call :MakeStamp
     set "BACKUP_DIR=%APPDATA%\Typora\themes-visonic-backup-!STAMP!"
+
+    echo [2/5] Cleaning up legacy pre-v1.6.0 theme/font filenames...
+    set /a cleaned=0
+    for %%o in (
+        "cyberpunk-neon.css"
+        "kyoto-paper.css"
+        "obsidian-gold.css"
+        "pure-cobalt.css"
+        "spatial-aurora.css"
+        "synthwave-retro.css"
+        "visonic-egoism-fancy.css"
+        "visonic-egoism-geek.css"
+        "visonic-egoism-hope.css"
+        "visonic-egoism-joint.css"
+        "visonic-egoism-solaris.css"
+        "visonic-egoism-thinking.css"
+        "visonic-glass-glacier.css"
+        "visonic-glass-obsidian.css"
+        "visonic-streamer-ember.css"
+        "visonic-streamer-frost.css"
+        "visonic-streamer-indigo.css"
+        "visonic-streamer-matrix.css"
+        "visonic-streamer-nebula.css"
+        "visonic-streamer-sakura.css"
+        "visonic-streamer-sunset.css"
+    ) do (
+        if exist "%THEME_DIR%\%%~o" (
+            del /f /q "%THEME_DIR%\%%~o" >nul 2>&1
+            set /a cleaned+=1
+        )
+    )
+    for %%f in ("CinzelDecorative-Bold.ttf" "ShareTechMono.ttf") do (
+        if exist "%THEME_DIR%\custom-fonts\%%~f" (
+            del /f /q "%THEME_DIR%\custom-fonts\%%~f" >nul 2>&1
+            set /a cleaned+=1
+        )
+    )
+    echo      [OK] Cleaned !cleaned! legacy files
 )
 
 echo.
-echo [3/5] Installing font assets (visonic-fonts & custom-fonts)...
+echo [3/5] Installing font assets (visonic-fonts ^& custom-fonts)...
 if not exist "%THEME_DIR%\visonic-fonts" mkdir "%THEME_DIR%\visonic-fonts" >nul 2>&1
 xcopy /e /i /y /q "%SCRIPT_DIR%visonic-fonts\*" "%THEME_DIR%\visonic-fonts\" >nul
 if errorlevel 1 (
@@ -187,4 +225,3 @@ for /f "tokens=1-3 delims=/.- " %%a in ("%RAW_DATE%") do set "D1=%%a"&set "D2=%%
 for /f "tokens=1-3 delims=:., " %%a in ("%RAW_TIME%") do set "T1=%%a"&set "T2=%%b"&set "T3=%%c"
 set "STAMP=%D1%%D2%%D3%-%T1%%T2%%T3%"
 exit /b 0
-

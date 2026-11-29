@@ -23,10 +23,18 @@ class DistributionTests(unittest.TestCase):
         target.mkdir()
         (target / 'other.css').write_text('user theme')
         (target / 'github.user.css').write_text('user bridge')
+        # Seed legacy pre-v1.6.0 theme and font files to verify automatic migration cleanup
+        (target / 'visonic-streamer-nebula.css').write_text('legacy nebula')
+        (target / 'spatial-aurora.css').write_text('legacy aurora')
+        (target / 'custom-fonts').mkdir()
+        (target / 'custom-fonts' / 'ShareTechMono.ttf').write_bytes(b'legacy font')
         result = subprocess.run(['bash', str(ROOT / 'install.sh'), str(target)], cwd=self.base,
                                 capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((target / 'other.css').read_text(), 'user theme')
+        self.assertFalse((target / 'visonic-streamer-nebula.css').exists())
+        self.assertFalse((target / 'spatial-aurora.css').exists())
+        self.assertFalse((target / 'custom-fonts' / 'ShareTechMono.ttf').exists())
         self.assertEqual((target / 'github.user.css.bak').read_text(), 'user bridge')
         self.assertIn('streamer-nebula.css', (target / 'github.user.css').read_text())
         documented = set(re.findall(r'`([\w-]+\.css)`', (ROOT / 'README.md').read_text()))
@@ -94,6 +102,8 @@ class DistributionTests(unittest.TestCase):
         self.assertIn(b'\r\n', bat_bytes)
         bat_text = bat_bytes.decode('utf-8')
         self.assertIn('DEFAULT_THEME=streamer-nebula', bat_text)
+        self.assertIn('visonic-streamer-nebula.css', bat_text)
+        self.assertIn('spatial-aurora.css', bat_text)
 
     def test_css_quality_and_accessibility_invariants(self):
         css_keywords = {
