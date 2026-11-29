@@ -28,11 +28,11 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((target / 'other.css').read_text(), 'user theme')
         self.assertEqual((target / 'github.user.css.bak').read_text(), 'user bridge')
-        self.assertIn('visonic-streamer-nebula.css', (target / 'github.user.css').read_text())
+        self.assertIn('streamer-nebula.css', (target / 'github.user.css').read_text())
         documented = set(re.findall(r'`([\w-]+\.css)`', (ROOT / 'README.md').read_text()))
         installed_themes = {p.name for p in target.glob('*.css') if p.name not in ('other.css', 'github.user.css', 'github.user.css.bak')}
         self.assertEqual(installed_themes, documented)
-        self.assertEqual(len(installed_themes), 21)
+        self.assertEqual(len(installed_themes), 36)
         # Verify custom-fonts
         for font_file in ROOT.glob('custom-fonts/*'):
             installed_font = target / 'custom-fonts' / font_file.name
@@ -62,7 +62,8 @@ class DistributionTests(unittest.TestCase):
         env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ['PATH'], XDG_CONFIG_HOME=str(config))
         result = subprocess.run(['bash', str(ROOT / 'install.sh')], env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertTrue((config / 'Typora/themes/visonic-streamer-nebula.css').is_file())
+        self.assertTrue((config / 'Typora/themes/streamer-nebula.css').is_file())
+        self.assertTrue((config / 'Typora/themes/master-aurora-wide.css').is_file())
 
     @unittest.skipIf(os.name == 'nt', 'Bash installer is for macOS/Linux')
     def test_empty_distribution_fails_before_creating_target(self):
@@ -76,7 +77,6 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('No theme CSS files', result.stderr)
         self.assertFalse(target.exists())
 
-
     @unittest.skipIf(os.name == 'nt', 'Bash installer is for macOS/Linux')
     def test_missing_custom_fonts_fails(self):
         shutil.copy2(ROOT / 'install.sh', self.base / 'install.sh')
@@ -89,6 +89,12 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('Missing custom-fonts', result.stderr)
         self.assertFalse(target.exists())
 
+    def test_windows_batch_crlf_and_default_theme(self):
+        bat_bytes = (ROOT / '一键安装主题.bat').read_bytes()
+        self.assertIn(b'\r\n', bat_bytes)
+        bat_text = bat_bytes.decode('utf-8')
+        self.assertIn('DEFAULT_THEME=streamer-nebula', bat_text)
+
     def test_css_quality_and_accessibility_invariants(self):
         css_keywords = {
             'none', 'infinite', 'normal', 'reverse', 'alternate', 'alternate-reverse',
@@ -96,37 +102,49 @@ class DistributionTests(unittest.TestCase):
             'ease-out', 'ease-in-out', 'linear', 'step-start', 'step-end', 'initial',
             'inherit', 'unset', 'revert', '!important'
         }
-        masterpiece = {
-            'cyberpunk-neon.css', 'kyoto-paper.css', 'obsidian-gold.css',
-            'pure-cobalt.css', 'spatial-aurora.css', 'synthwave-retro.css'
-        }
-        non_nebula_streamers = {
-            'visonic-streamer-ember.css', 'visonic-streamer-frost.css',
-            'visonic-streamer-matrix.css', 'visonic-streamer-sakura.css',
-            'visonic-streamer-sunset.css'
-        }
+        valid_series_prefixes = ('egoism-', 'glass-', 'master-', 'streamer-')
 
         theme_files = sorted((ROOT / 'themes').glob('*.css'))
-        self.assertEqual(len(theme_files), 21)
+        self.assertEqual(len(theme_files), 36)
+
+        base_files = [p for p in theme_files if not p.name.endswith('-wide.css')]
+        wide_files = [p for p in theme_files if p.name.endswith('-wide.css')]
+        self.assertEqual(len(base_files), 21)
+        self.assertEqual(len(wide_files), 15)
 
         for path in theme_files:
+            name = path.name
+            # Typora strict lowercase ASCII filename rule + series prefix rule
+            self.assertRegex(name, r'^[a-z0-9-]+\.css$', f'{name}: invalid Typora filename')
+            self.assertTrue(name.startswith(valid_series_prefixes), f'{name}: unexpected series prefix')
+            raw = path.read_text(encoding='utf-8')
+            clean = re.sub(r'/\*.*?\*/', '', raw, flags=re.S)
+            self.assertEqual(clean.count('{'), clean.count('}'), f'{name}: unbalanced braces')
+
+        for path in wide_files:
+            name = path.name
+            base_name = name.replace('-wide.css', '.css')
+            self.assertFalse(base_name.startswith('egoism-'), f'{name}: egoism should not have -wide variant')
+            self.assertTrue((ROOT / 'themes' / base_name).is_file(), f'{name}: missing base theme {base_name}')
+            raw = path.read_text(encoding='utf-8')
+            self.assertIn(f'@import "./{base_name}";', raw, f'{name}: missing @import for {base_name}')
+            self.assertIn('max-width: 100%', raw, f'{name}: missing widescreen max-width override')
+
+        for path in base_files:
             name = path.name
             raw = path.read_text(encoding='utf-8')
             clean = re.sub(r'/\*.*?\*/', '', raw, flags=re.S)
 
-            # 1. Balanced braces across full file
-            self.assertEqual(clean.count('{'), clean.count('}'), f'{name}: unbalanced braces')
-
-            # 2. Accessibility & print rules present
+            # 1. Accessibility & print rules present
             self.assertIn('prefers-reduced-motion', clean, f'{name}: missing prefers-reduced-motion')
             self.assertIn('@media print', clean, f'{name}: missing @media print')
 
-            # 3. No broken `content { ... left: 0` or `display: flex` on headings
+            # 2. No broken `content { ... left: 0` or `display: flex` on headings
             self.assertIsNone(re.search(r'(?m)^\s*content\s*\{[^}]*left\s*:\s*0', clean), f'{name}: content left:0 override')
             self.assertIsNone(re.search(r'#write\s+h[1-6][^{]*\{[^}]*display\s*:\s*flex', clean), f'{name}: display:flex on heading')
 
-            # 4. Keyframe integrity (check Visonic layer for Egoism; full file for others)
-            check_text = '\n'.join(raw.splitlines()[1:]) if name.startswith('visonic-egoism-') else raw
+            # 3. Keyframe integrity (check Visonic layer for Egoism; full file for others)
+            check_text = '\n'.join(raw.splitlines()[1:]) if name.startswith('egoism-') else raw
             check_clean = re.sub(r'/\*.*?\*/', '', check_text, flags=re.S)
             kf_defined = set(re.findall(r'@(?:-[a-z]+-)?keyframes\s+([A-Za-z0-9_-]+)', check_clean))
             used = set()
@@ -146,12 +164,14 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(used - kf_defined, set(), f'{name}: undefined keyframes {used - kf_defined}')
             self.assertEqual(kf_defined - used, set(), f'{name}: unused keyframes {kf_defined - used}')
 
-            # 5. Non-Nebula Streamers must not retain Nebula purple polish remnants
-            if name in non_nebula_streamers:
+            # 4. Non-Nebula Streamers must not retain Nebula purple remnants
+            if name.startswith('streamer-') and name != 'streamer-nebula.css':
                 self.assertNotIn('rgba(167, 139, 250', clean, f'{name}: stale Nebula purple remnant')
+                if name == 'streamer-indigo.css':
+                    self.assertNotIn('#8b5cf6', clean.lower(), 'streamer-indigo.css must not reuse Nebula purple')
 
-            # 6. Masterpiece invariants
-            if name in masterpiece:
+            # 5. Master series invariants
+            if name.startswith('master-'):
                 self.assertIn('.CodeMirror-cursor', clean, f'{name}: missing .CodeMirror-cursor')
                 self.assertIn('.md-task-list-item input:checked:before', clean, f'{name}: missing .md-task-list-item checked rule')
 

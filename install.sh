@@ -73,7 +73,7 @@ echo "      [OK] Installed ${COUNT} theme files to ${THEME_DIR}"
 
 echo
 echo "[3/3] Setting default theme bridge (github.user.css)..."
-DEFAULT_THEME="visonic-streamer-nebula"
+DEFAULT_THEME="streamer-nebula"
 DEFAULT_BRIDGE="${THEME_DIR}/github.user.css"
 if [ -f "${THEME_DIR}/${DEFAULT_THEME}.css" ]; then
     if [ -f "${DEFAULT_BRIDGE}" ]; then

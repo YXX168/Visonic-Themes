@@ -1,12 +1,12 @@
 /*
  * ╔══════════════════════════════════════════════════════════════╗
- * ║  Visonic Streamer - Sunset - 日落暖橙亮色主题                                ║
- * ║  版本: 1.1                                                  ║
- * ║  风格: 温暖治愈 / 日落橙光 / 动画拉满                         ║
+ * ║  Streamer Matrix - 霓虹绿暗黑主题                                ║
+ * ║  版本: 2.1                                                  ║
+ * ║  风格: 赛博朋克 / 霓虹光效 / 动画拉满                         ║
  * ║  基于 Phycat 架构深度优化，动画细节全面超越                      ║
  * ╚══════════════════════════════════════════════════════════════╝
  *
- * 安装: 复制到 Typora themes 文件夹，重启选择 "Visonic Streamer - Sunset"
+ * 安装: 复制到 Typora themes 文件夹，重启选择 "Streamer Matrix"
  */
 
 /* ==================== 关键帧动画定义 ==================== */
@@ -46,20 +46,20 @@
 /* 引用块边框流光 */
 @keyframes borderGlow {
   0%, 100% {
-    border-color: rgba(224, 120, 48, 0.12);
+    border-color: rgba(0, 255, 136, 0.12);
     box-shadow: 0 0 0 transparent;
   }
   35% {
-    border-color: rgba(224, 120, 48, 0.35);
-    box-shadow: 0 0 8px rgba(224, 120, 48, 0.05);
+    border-color: rgba(0, 255, 136, 0.35);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.05);
   }
   50% {
-    border-color: rgba(240, 144, 64, 0.5);
-    box-shadow: 0 0 12px rgba(224, 120, 48, 0.08), inset 0 0 10px rgba(224, 120, 48, 0.03);
+    border-color: rgba(0, 212, 170, 0.5);
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.08), inset 0 0 10px rgba(0, 255, 136, 0.03);
   }
   65% {
-    border-color: rgba(224, 120, 48, 0.35);
-    box-shadow: 0 0 8px rgba(224, 120, 48, 0.05);
+    border-color: rgba(0, 255, 136, 0.35);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.05);
   }
 }
 
@@ -97,8 +97,8 @@
 
 /* 图片悬浮光圈 */
 @keyframes imgAura {
-  0%, 100% { box-shadow: 0 8px 24px rgba(224, 120, 48, 0.08); }
-  50% { box-shadow: 0 12px 32px rgba(224, 120, 48, 0.16), 0 0 0 1px rgba(224, 120, 48, 0.06); }
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 255, 136, 0.08); }
+  50% { box-shadow: 0 12px 32px rgba(0, 255, 136, 0.16), 0 0 0 1px rgba(0, 255, 136, 0.06); }
 }
 
 /* mark高亮闪烁 */
@@ -125,63 +125,63 @@
 
   /* 背景纹理 */
   --bg-style: radial-gradient(#ffffff 1px, transparent 1px);
-  --texture-mask-color: #e07830;
-  --texture-opacity: 0.06;
+  --texture-mask-color: #00ff88;
+  --texture-opacity: 0.03;
 
   /* 基础背景与文字 */
-  --bg-color: #fffbf5;
-  --text-color: #2c1e10;
-  --text-color-secondary: #4a3820;
+  --bg-color: #0c1210;
+  --text-color: #e4f5ec;
+  --text-color-secondary: #b8d8c8;
 
-  /* 核心品牌色 - 日落橙系 */
-  --primary-color: #e07830;
-  --secondary-color: #f09040;
-  --accent-color: #fbbf24;
-  --border-color: #f0e0d0;
+  /* 核心品牌色 - 霓虹绿系 */
+  --primary-color: #00ff88;
+  --secondary-color: #00d4aa;
+  --accent-color: #39ff14;
+  --border-color: #152218;
 
   /* 光晕特效 */
-  --glow-color: rgba(224, 120, 48, 0.5);
+  --glow-color: rgba(0, 255, 136, 0.5);
   --glow-shadow-text: 0 0 8px var(--glow-color);
   --glow-shadow-box: 0 0 8px var(--glow-color);
   --glow-shadow-intense: 0 0 12px var(--glow-color), 0 0 24px var(--glow-color);
-  --hover-background-color: #e07830;
-  --select-text-bg-color: rgba(224, 120, 48, 0.45);
+  --hover-background-color: #00ff88;
+  --select-text-bg-color: rgba(0, 255, 136, 0.45);
 
   /* H1 */
   --h1-color: var(--text-color);
   --h1-underline-color: var(--primary-color);
 
   /* H2 */
-  --h2-bg-image: radial-gradient(ellipse at left center, rgba(224, 120, 48, 0.1), transparent 70%);
-  --h2-bg-image-hover: radial-gradient(ellipse at left center, rgba(224, 120, 48, 0.2), transparent 70%);
-  --h2-border-bottom-hover: rgba(224, 120, 48, 0.3);
+  --h2-bg-image: radial-gradient(ellipse at left center, rgba(0, 255, 136, 0.1), transparent 70%);
+  --h2-bg-image-hover: radial-gradient(ellipse at left center, rgba(0, 255, 136, 0.2), transparent 70%);
+  --h2-border-bottom-hover: rgba(0, 255, 136, 0.3);
 
   /* 代码高亮 - Matrix风格 */
   --code-keyword: #c792ea;
-  --code-variable: #2c1e10;
-  --code-function: #e07830;
+  --code-variable: #d8efe2;
+  --code-function: #00ff88;
   --code-param: #7fdbca;
   --code-string: #ecc48d;
   --code-comment: #4a6a5a;
-  --code-type: #f09040;
+  --code-type: #00d4aa;
   --code-property: #80cbc4;
   --code-number: #f78c6c;
-  --code-meta: #e07830;
-  --code-selected-bg: rgba(224, 120, 48, 0.25);
+  --code-meta: #00ff88;
+  --code-selected-bg: rgba(0, 255, 136, 0.30);
 
   /* UI */
-  --active-file-bg-color: rgba(224, 120, 48, 0.08);
-  --active-file-text-color: #e07830;
-  --item-hover-bg-color: rgba(224, 120, 48, 0.06);
-  --menu-divider-color: rgba(224, 120, 48, 0.08);
-  --rawblock-edit-panel-bd: rgba(224, 120, 48, 0.1);
-  --mermaid-theme: default;
+  --active-file-bg-color: rgba(0, 255, 136, 0.08);
+  --active-file-text-color: #00ff88;
+  --item-hover-bg-color: rgba(0, 255, 136, 0.06);
+  --menu-divider-color: rgba(0, 255, 136, 0.08);
+  --rawblock-edit-panel-bd: rgba(0, 255, 136, 0.1);
+  --mermaid-theme: dark;
 
   /* 元素色 */
-  --element-color: #e07830;
-  --element-color-deep: #f09040;
-  --element-color-shallow: #fbbf24;
-  --element-color-so-shallow: rgba(224, 120, 48, 0.08);
+  --element-color: #00ff88;
+  --element-color-deep: #00cc6a;
+  --element-color-shallow: #66ffb3;
+  --element-color-so-shallow: rgba(0, 255, 136, 0.08);
 }
 
 /* ==================== 基础 ==================== */
@@ -308,10 +308,10 @@ body {
   cursor: default;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  background-color: rgba(224, 120, 48, 0.02);
+  background-color: rgba(0, 255, 136, 0.02);
   background-image: var(--h2-bg-image);
   background-repeat: no-repeat;
-  border-top: 1px solid rgba(224, 120, 48, 0.06);
+  border-top: 1px solid rgba(0, 255, 136, 0.06);
   border-left: 3px solid var(--primary-color);
   border-right: 1px solid transparent;
   border-bottom: 1px solid transparent;
@@ -337,7 +337,7 @@ body {
   background-image: var(--h2-bg-image-hover);
   border-bottom-color: var(--h2-border-bottom-hover);
   text-shadow: var(--glow-shadow-text);
-  box-shadow: 0 0 20px rgba(224, 120, 48, 0.08), 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.08), 0 4px 16px rgba(0, 0, 0, 0.3);
   transform: translateY(-1px);
 }
 
@@ -482,7 +482,7 @@ body {
 
 #write h6:hover::before,
 #write h6.md-focus::before {
-  text-shadow: var(--glow-shadow-text);
+  text-shadow: var(--glow-shadow-intense);
   transform: scaleX(1.5);
 }
 
@@ -495,14 +495,14 @@ body {
   border-bottom: 2px solid transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  text-shadow: 0 0 3px rgba(224, 120, 48, 0.2);
+  text-shadow: 0 0 3px rgba(0, 255, 136, 0.2);
   transition: all 0.3s ease;
 }
 
 #write strong:hover {
-  text-shadow: var(--glow-shadow-text);
+  text-shadow: var(--glow-shadow-intense);
   border-bottom-color: var(--primary-color);
-  background: linear-gradient(90deg, transparent, rgba(224, 120, 48, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
   background-size: 200% 100%;
   background-repeat: no-repeat;
   animation: strongSweep 1.5s ease forwards;
@@ -517,7 +517,7 @@ body {
   background-size: 8px 3px;
   background-repeat: repeat-x;
   background-position: 0 100%;
-  background-image: linear-gradient(-45deg, transparent 35%, rgba(240, 144, 64, 0.4) 35%, rgba(240, 144, 64, 0.4) 65%, transparent 65%);
+  background-image: linear-gradient(-45deg, transparent 35%, rgba(0, 212, 170, 0.4) 35%, rgba(0, 212, 170, 0.4) 65%, transparent 65%);
   transition: color 0.2s ease, background-image 0.2s ease;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -540,7 +540,7 @@ body {
 #write del {
   text-decoration: line-through;
   text-decoration-color: var(--primary-color);
-  color: #887060;
+  color: #809890;
   transition: all 0.3s ease;
 }
 
@@ -565,21 +565,21 @@ body {
 }
 
 #write a:not(.md-toc-inner):hover {
-  color: #e07830;
-  text-shadow: 0 0 6px rgba(232,114,58,0.3), 0 0 12px rgba(232,114,58,0.2);
-  background: linear-gradient(90deg, transparent, rgba(224, 120, 48, 0.1), transparent);
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--primary-color), 0 0 12px var(--primary-color);
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
   background-size: 200% 100%;
   animation: linkSweep 1s ease forwards;
 }
 
 #write a:visited {
-  color: #f09040;
-  opacity: 0.85;
+  color: var(--secondary-color);
+  opacity: 0.9;
 }
 
 #write a:visited:hover {
-  color: #f09040;
-  text-shadow: 0 0 6px rgba(240,144,64,0.3);
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--secondary-color), 0 0 12px var(--secondary-color);
   opacity: 1;
 }
 
@@ -644,8 +644,8 @@ li.md-list-item {
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 50%;
-  background: rgba(255,255,255,0.8);
-  border: 2px solid rgba(224, 120, 48, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(0, 255, 136, 0.3);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.4);
   box-sizing: border-box;
 }
@@ -655,8 +655,8 @@ li.md-list-item {
 .md-task-list-item input:checked::before,
 .md-task-list-item input[checked]::before {
   border: 1px solid var(--primary-color);
-  background: rgba(224, 120, 48, 0.15);
-  box-shadow: 0 0 8px var(--primary-color), inset 0 0 5px rgba(224, 120, 48, 0.3);
+  background: rgba(0, 255, 136, 0.15);
+  box-shadow: 0 0 8px var(--primary-color), inset 0 0 5px rgba(0, 255, 136, 0.3);
   animation: taskPulse 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
 }
 
@@ -691,7 +691,7 @@ li.md-list-item {
   display: inline;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: linear-gradient(rgba(224, 120, 48, 0.3), rgba(224, 120, 48, 0.3));
+  background-image: linear-gradient(rgba(0, 255, 136, 0.3), rgba(0, 255, 136, 0.3));
   background-position: 0 50%;
   background-size: 0 1.5px;
   background-repeat: no-repeat;
@@ -703,7 +703,7 @@ li.md-list-item {
 .task-list-item input[checked] + p,
 .md-task-list-item input:checked + p,
 .md-task-list-item input[checked] + p {
-  color: #775;
+  color: #668878;
   opacity: 0.5;
   background-size: 100% 1.5px;
 }
@@ -714,8 +714,8 @@ li.md-list-item {
   margin: 20px 0;
   padding: 18px 20px 18px 48px;
   color: var(--text-color-secondary);
-  background-color: rgba(224, 120, 48, 0.02);
-  border: 1px solid rgba(224, 120, 48, 0.15);
+  background-color: rgba(0, 255, 136, 0.02);
+  border: 1px solid rgba(0, 255, 136, 0.15);
   border-radius: 12px;
   transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -747,8 +747,8 @@ li.md-list-item {
 #write blockquote:hover,
 #write blockquote.md-focus {
   border-color: var(--primary-color);
-  background-color: rgba(224, 120, 48, 0.05);
-  box-shadow: 0 0 20px rgba(224, 120, 48, 0.08), inset 0 0 15px rgba(224, 120, 48, 0.03);
+  background-color: rgba(0, 255, 136, 0.05);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.08), inset 0 0 15px rgba(0, 255, 136, 0.03);
   animation: borderGlow 3s ease-in-out infinite;
 }
 
@@ -765,11 +765,11 @@ li.md-list-item {
   height: 1px;
   background: linear-gradient(90deg,
     transparent,
-    rgba(224, 120, 48, 0.2),
+    rgba(0, 255, 136, 0.2),
     var(--primary-color),
     var(--secondary-color),
     var(--primary-color),
-    rgba(224, 120, 48, 0.2),
+    rgba(0, 255, 136, 0.2),
     transparent
   );
   background-size: 200% 100%;
@@ -816,7 +816,7 @@ li.md-list-item {
   display: inline-block;
   margin: 15px 5px;
   object-fit: contain;
-  filter: brightness(1) contrast(1.02);
+  filter: brightness(0.95) contrast(1.05);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   max-width: 100%;
@@ -829,7 +829,7 @@ li.md-list-item {
 }
 
 #write img:hover {
-  filter: brightness(1.02) contrast(1.05);
+  filter: brightness(1.05) contrast(1.05);
   transform: scale(1.03);
   animation: imgAura 2s ease-in-out infinite;
   z-index: 10;
@@ -839,7 +839,7 @@ li.md-list-item {
   display: block;
   margin-top: 12px;
   font-size: 13px;
-  color: #775;
+  color: #668878;
   text-align: center;
   line-height: 1.5;
   transition: color 0.3s ease;
@@ -858,8 +858,8 @@ pre.md-meta-block {
   font-size: 13px;
   color: var(--text-color-secondary);
   line-height: 1.6;
-  background-color: rgba(224, 120, 48, 0.02);
-  border: 1.5px dashed rgba(224, 120, 48, 0.2);
+  background-color: rgba(0, 255, 136, 0.02);
+  border: 1.5px dashed rgba(0, 255, 136, 0.2);
   border-radius: 8px;
   position: relative;
   transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -871,7 +871,7 @@ pre.md-meta-block::after {
   top: 0;
   right: 20px;
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: #fff;
+  color: #000;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -883,10 +883,10 @@ pre.md-meta-block::after {
 }
 
 pre.md-meta-block:hover {
-  background-color: rgba(224, 120, 48, 0.04);
+  background-color: rgba(0, 255, 136, 0.04);
   border-style: solid;
   border-color: var(--primary-color);
-  box-shadow: 0 0 20px rgba(224, 120, 48, 0.08), inset 0 0 20px rgba(224, 120, 48, 0.03);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.08), inset 0 0 20px rgba(0, 255, 136, 0.03);
   transform: translateY(-2px);
 }
 
@@ -899,9 +899,9 @@ pre.md-meta-block:hover::after {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: 0.9em;
   letter-spacing: 0.5px;
-  background-color: rgba(224, 120, 48, 0.06);
+  background-color: rgba(0, 255, 136, 0.06);
   color: var(--primary-color);
-  border: 1px solid rgba(224, 120, 48, 0.15);
+  border: 1px solid rgba(0, 255, 136, 0.15);
   padding: 2px 7px;
   margin: 0 2px;
   border-radius: 5px;
@@ -911,7 +911,7 @@ pre.md-meta-block:hover::after {
 
 #write code:hover {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #000;
   border-color: var(--primary-color);
   box-shadow: 0 0 16px var(--glow-color);
   transform: scale(1.06);
@@ -937,7 +937,7 @@ pre.md-meta-block:hover::after {
   text-align: right;
   padding-right: 15px;
   padding-left: 15px;
-  color: rgba(224, 120, 48, 0.5);
+  color: rgba(0, 255, 136, 0.5);
   display: block;
   height: 34px;
   line-height: 34px;
@@ -948,8 +948,8 @@ pre.md-meta-block:hover::after {
   width: 100%;
   border-radius: 8px 8px 0 0;
   margin-bottom: 0;
-  background-color: rgba(224, 120, 48, 0.03);
-  border-bottom: 1px solid rgba(224, 120, 48, 0.1);
+  background-color: rgba(0, 255, 136, 0.03);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
   position: relative;
   transition: all 0.3s ease;
 }
@@ -997,20 +997,20 @@ pre.md-meta-block:hover::after {
   overflow: visible;
   margin: 20px 0;
   border-radius: 8px;
-  background-color: #fffaf4;
-  border: 1px solid rgba(224, 120, 48, 0.12);
+  background-color: #0f1a16;
+  border: 1px solid rgba(0, 255, 136, 0.12);
   transition: all 0.35s ease;
 }
 
 .md-fences.md-focus {
   z-index: 100;
   border-color: var(--primary-color);
-  box-shadow: 0 0 20px rgba(224, 120, 48, 0.08);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.08);
 }
 
 .md-fences.md-focus:not([lang="mermaid"])::before {
-  background-color: rgba(224, 120, 48, 0.06);
-  border-bottom-color: rgba(224, 120, 48, 0.2);
+  background-color: rgba(0, 255, 136, 0.06);
+  border-bottom-color: rgba(0, 255, 136, 0.2);
 }
 
 .md-fences .cm-s-inner.CodeMirror {
@@ -1019,17 +1019,17 @@ pre.md-meta-block:hover::after {
 
 .cm-s-inner.CodeMirror {
   padding: 16px 12px 12px 20px;
-  color: #2c1e10;
+  color: #d8f0e0;
   font-family: "Cascadia Code", Consolas, monospace;
   border-radius: 8px;
-  background-color: #fffaf4;
+  background-color: #0f1a16;
   line-height: 1.65rem;
   font-size: 0.92rem;
 }
 
 .CodeMirror-gutters {
-  border-right: 1px solid rgba(224, 120, 48, 0.08);
-  background: #fffaf4;
+  border-right: 1px solid rgba(0, 255, 136, 0.08);
+  background: #0f1a16;
   white-space: nowrap;
 }
 
@@ -1040,26 +1040,26 @@ pre.CodeMirror-line {
 .CodeMirror-linenumber {
   padding: 0 3px 0 5px;
   text-align: right;
-  color: #b89878;
+  color: #5a8870;
 }
 
 /* ==================== 代码高亮 ==================== */
 .cm-keyword { color: #c792ea !important; font-weight: 700 !important; }
-.cm-variable { color: #2c1e10 !important; }
+.cm-variable { color: #d8efe2 !important; }
 .cm-tag { color: #c792ea !important; font-weight: 700 !important; }
-.cm-variable-2 { color: #e07830 !important; }
+.cm-variable-2 { color: #00ff88 !important; }
 .cm-variable-3 { color: #7fdbca !important; }
-.cm-def { color: #e07830 !important; }
-.cm-attribute { color: #f09040 !important; }
-.cm-comment, .md-comment, .md-meta { color: #b89878 !important; font-style: italic; }
+.cm-def { color: #00ff88 !important; }
+.cm-attribute { color: #00d4aa !important; }
+.cm-comment, .md-comment, .md-meta { color: #5a8870 !important; font-style: italic; }
 .cm-string { color: #ecc48d !important; }
-.cm-link { color: #f09040 !important; text-decoration: underline; }
-.cm-type { color: #f09040 !important; font-style: italic; }
+.cm-link { color: #00d4aa !important; text-decoration: underline; }
+.cm-type { color: #00d4aa !important; font-style: italic; }
 .cm-property { color: #80cbc4 !important; }
 .cm-operator { color: #c792ea !important; }
 .cm-number { color: #f78c6c !important; }
-.cm-meta { color: #e07830 !important; }
-.cm-builtin { color: #f09040 !important; font-style: italic; }
+.cm-meta { color: #00ff88 !important; }
+.cm-builtin { color: #00d4aa !important; font-style: italic; }
 
 .CodeMirror-selected, .CodeMirror-selectedtext {
   background: var(--code-selected-bg) !important;
@@ -1072,10 +1072,10 @@ pre.CodeMirror-line {
 
 /* ==================== 键盘按键 ==================== */
 #write kbd {
-  background-color: rgba(224, 120, 48, 0.06);
+  background-color: rgba(0, 255, 136, 0.06);
   color: var(--primary-color);
   font-family: "Cascadia Code", Consolas, monospace;
-  border: 1px solid rgba(224, 120, 48, 0.25);
+  border: 1px solid rgba(0, 255, 136, 0.25);
   border-bottom-width: 3px;
   border-radius: 5px;
   display: inline-block;
@@ -1086,13 +1086,13 @@ pre.CodeMirror-line {
   font-size: 0.88em;
   font-weight: 600;
   transition: all 0.15s ease;
-  box-shadow: 0 2px 0 rgba(224, 120, 48, 0.15);
+  box-shadow: 0 2px 0 rgba(0, 255, 136, 0.15);
 }
 
 #write kbd:hover {
   border-bottom-width: 1px;
   transform: translateY(2px);
-  background-color: rgba(224, 120, 48, 0.12);
+  background-color: rgba(0, 255, 136, 0.12);
   box-shadow: 0 0 8px var(--glow-color);
 }
 
@@ -1107,7 +1107,7 @@ pre.CodeMirror-line {
   position: relative;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: linear-gradient(90deg, transparent 30%, rgba(224, 120, 48, 0.3) 50%, transparent 70%);
+  background-image: linear-gradient(90deg, transparent 30%, rgba(0, 255, 136, 0.3) 50%, transparent 70%);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 200% 40%;
@@ -1121,10 +1121,10 @@ pre.CodeMirror-line {
 
 #write mark:hover {
   background-size: 100% 100%;
-  background-image: linear-gradient(90deg, transparent, rgba(224, 120, 48, 0.3));
-  color: #7c2d12 !important;
-  text-shadow: 0 0 10px rgba(232,114,58,0.3);
-  box-shadow: 0 0 15px rgba(224, 120, 48, 0.15);
+  background-image: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.3));
+  color: #ffffff !important;
+  text-shadow: 0 0 10px var(--primary-color);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.15);
   animation: markShimmer 1.5s ease infinite;
 }
 
@@ -1134,7 +1134,7 @@ pre.CodeMirror-line {
   border-spacing: 0;
   width: 100%;
   margin: 20px 0;
-  border: 1px solid rgba(224, 120, 48, 0.15);
+  border: 1px solid rgba(0, 255, 136, 0.15);
   border-radius: 8px;
   overflow: hidden;
   font-size: 0.92rem;
@@ -1143,24 +1143,24 @@ pre.CodeMirror-line {
 }
 
 #write table:hover {
-  border-color: rgba(224, 120, 48, 0.3);
+  border-color: rgba(0, 255, 136, 0.3);
 }
 
 #write table th {
-  background: rgba(224, 120, 48, 0.05);
+  background: rgba(0, 255, 136, 0.05);
   color: var(--primary-color);
   font-weight: 700;
   padding: 10px 14px;
   text-align: left;
-  border-bottom: 1px solid rgba(224, 120, 48, 0.15);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.15);
   white-space: nowrap;
 }
 
 #write table td {
   padding: 9px 14px;
   color: var(--text-color-secondary);
-  border-bottom: 1px solid rgba(224, 120, 48, 0.06);
-  border-right: 1px solid rgba(224, 120, 48, 0.04);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.06);
+  border-right: 1px solid rgba(0, 255, 136, 0.04);
   transition: all 0.25s ease;
 }
 
@@ -1173,13 +1173,13 @@ pre.CodeMirror-line {
 }
 
 #write table tbody tr:hover td {
-  background: rgba(224, 120, 48, 0.04);
+  background: rgba(0, 255, 136, 0.04);
   color: var(--primary-color);
 }
 
 #write table tbody tr:hover td:first-child {
   background-image: linear-gradient(90deg,
-    rgba(224, 120, 48, 0.08),
+    rgba(0, 255, 136, 0.08),
     transparent
   );
   background-size: 200% 100%;
@@ -1197,15 +1197,15 @@ pre.CodeMirror-line {
   font-size: 9px;
   padding: 1px 5px;
   color: var(--primary-color);
-  background: rgba(224, 120, 48, 0.08);
+  background: rgba(0, 255, 136, 0.08);
   border-radius: 50%;
   cursor: pointer;
-  border: 1px solid rgba(224, 120, 48, 0.2);
+  border: 1px solid rgba(0, 255, 136, 0.2);
 }
 
 #write .footnote-item em {
   font-size: 14px;
-  color: #8a7560;
+  color: var(--text-color-secondary);
   display: block;
   background: none;
 }
@@ -1214,8 +1214,8 @@ pre.CodeMirror-line {
 .md-toc {
   margin: 20px 0;
   padding: 24px 28px;
-  background: rgba(224, 120, 48, 0.02);
-  border: 1px solid rgba(224, 120, 48, 0.1);
+  background: rgba(0, 255, 136, 0.02);
+  border: 1px solid rgba(0, 255, 136, 0.1);
   border-radius: 12px;
   font-size: 15px;
   color: var(--text-color-secondary);
@@ -1227,8 +1227,8 @@ pre.CodeMirror-line {
 }
 
 .md-toc:hover {
-  box-shadow: 0 0 24px rgba(224, 120, 48, 0.06);
-  border-color: rgba(224, 120, 48, 0.2);
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.06);
+  border-color: rgba(0, 255, 136, 0.2);
   transform: translateY(-2px);
 }
 
@@ -1241,7 +1241,7 @@ pre.CodeMirror-line {
   color: var(--primary-color);
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(224, 120, 48, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
   letter-spacing: 3px;
   text-shadow: 0 0 6px var(--glow-color);
 }
@@ -1269,11 +1269,11 @@ pre.CodeMirror-line {
 }
 
 .md-toc-h2 { margin-left: 1em; font-size: 0.95rem; }
-.md-toc-h3 { margin-left: 2em; font-size: 0.9rem; color: #775; }
+.md-toc-h3 { margin-left: 2em; font-size: 0.9rem; color: #668878; }
 .md-toc-h4 { margin-left: 3em; font-size: 0.85em; opacity: 0.8; }
 
 .md-toc-item:hover {
-  background: rgba(224, 120, 48, 0.06);
+  background: rgba(0, 255, 136, 0.06);
   color: var(--primary-color);
   padding-left: 18px;
   text-shadow: 0 0 4px var(--glow-color);
@@ -1323,10 +1323,10 @@ pre.CodeMirror-line {
 
 /* TIP - 绿 */
 .md-alert.md-alert-tip {
-  background: rgba(224, 120, 48, 0.06);
+  background: rgba(0, 255, 136, 0.06);
   border-left-color: var(--primary-color);
 }
-.md-alert-text-tip { color: var(--primary-color); background: rgba(224, 120, 48, 0.1); }
+.md-alert-text-tip { color: var(--primary-color); background: rgba(0, 255, 136, 0.1); }
 
 /* WARNING - 橙 */
 .md-alert.md-alert-warning {
@@ -1354,7 +1354,7 @@ pre.CodeMirror-line {
   height: 100%;
   color: var(--text-color);
   font-size: 0.92rem;
-  background-color: #fdf5eb;
+  background-color: #0a0f0c;
 }
 
 .file-node-content {
@@ -1367,7 +1367,7 @@ pre.CodeMirror-line {
 }
 
 span.file-node-title {
-  color: #8a7860;
+  color: var(--text-color-secondary);
 }
 
 .file-node-icon {
@@ -1379,7 +1379,7 @@ span.file-node-title {
   font-weight: bolder;
   border-left: 3px solid var(--primary-color);
   border-color: var(--primary-color);
-  background: rgba(224, 120, 48, 0.04);
+  background: rgba(0, 255, 136, 0.04);
 }
 
 .active-tab-files #info-panel-tab-file .info-panel-tab-border,
@@ -1430,7 +1430,7 @@ span.file-node-title {
 
 /* ==================== 选中文字 ==================== */
 ::selection {
-  background: rgba(224, 120, 48, 0.45);
+  background: rgba(0, 255, 136, 0.45);
   color: #ffffff;
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
 }
@@ -1449,9 +1449,9 @@ span.file-node-title {
 .md-mathjax-preview.md-math-block {
   margin: 16px 0;
   padding: 12px;
-  background: rgba(224, 120, 48, 0.06);
+  background: rgba(0, 255, 136, 0.03);
   border-radius: 8px;
-  border: 1px solid rgba(224, 120, 48, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.1);
 }
 
 /* ==================== 源码模式 ==================== */
@@ -1465,7 +1465,7 @@ span.file-node-title {
 
 /* ==================== 底部状态栏 ==================== */
 #footer-word-count-info {
-  color: #b8a088;
+  color: #809890;
 }
 
 .ty-side-sort-btn.active {
@@ -1475,34 +1475,34 @@ span.file-node-title {
 
 /* --- Typora 1.14.10 Streamer Polish --- */
 #top-titlebar, header {
-  background: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(224, 120, 48, 0.14);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.15);
   color: var(--text-color);
 }
 #md-searchpanel {
-  background: rgba(253, 245, 235, 0.96) !important;
-  border-bottom: 1px solid rgba(224, 120, 48, 0.18) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
+  border-bottom: 1px solid rgba(0, 255, 136, 0.22) !important;
   color: var(--text-color) !important;
 }
 #md-searchpanel input {
-  background: #ffffff !important;
-  border: 1px solid rgba(224, 120, 48, 0.25) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(0, 255, 136, 0.28) !important;
   color: var(--text-color) !important;
 }
 #typora-quick-open {
-  background: #ffffff !important;
-  border: 1px solid rgba(224, 120, 48, 0.22) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
+  border: 1px solid rgba(0, 255, 136, 0.28) !important;
   color: var(--text-color) !important;
 }
 .dropdown-menu,
 .context-menu {
-  background: rgba(253, 245, 235, 0.96) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
   border-radius: 8px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(224, 120, 48, 0.2) !important;
+  border: 1px solid rgba(0, 255, 136, 0.22) !important;
   color: var(--text-color) !important;
 }
 .dropdown-menu > li > a,
@@ -1512,33 +1512,33 @@ span.file-node-title {
 .dropdown-menu > li > a:hover,
 .context-menu > li > a:hover,
 .dropdown-menu > .active > a {
-  background: rgba(224, 120, 48, 0.12) !important;
-  color: #e07830 !important;
+  background: rgba(0, 255, 136, 0.15) !important;
+  color: #00ff88 !important;
 }
 .modal-content {
-  background: #ffffff !important;
-  border: 1px solid rgba(224, 120, 48, 0.22) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
+  border: 1px solid rgba(0, 255, 136, 0.25) !important;
   color: var(--text-color) !important;
 }
 footer.ty-footer {
-  background: rgba(253, 245, 235, 0.96) !important;
-  border-top: 1px solid rgba(224, 120, 48, 0.12) !important;
+  background: rgba(12, 18, 16, 0.94) !important;
+  border-top: 1px solid rgba(0, 255, 136, 0.14) !important;
   color: var(--text-color-secondary) !important;
 }
 .outline-item:hover {
   border-radius: 6px;
-  background-color: rgba(224, 120, 48, 0.12);
+  background-color: rgba(0, 255, 136, 0.12);
 }
 .outline-item.active {
   border-radius: 6px;
   font-weight: 600;
-  border-left: 3px solid var(--primary-color, #e07830);
-  background-color: rgba(224, 120, 48, 0.18);
+  border-left: 3px solid var(--primary-color, #00ff88);
+  background-color: rgba(0, 255, 136, 0.18);
 }
 .md-diagram-panel {
   border-radius: 10px;
-  background-color: rgba(224, 120, 48, 0.05);
-  border: 1px solid rgba(224, 120, 48, 0.18);
+  background-color: rgba(0, 255, 136, 0.04);
+  border: 1px solid rgba(0, 255, 136, 0.18);
   padding: 14px;
   margin: 18px 0;
 }
@@ -1571,7 +1571,7 @@ pre.md-meta-block::after {
 @media print {
   html, body {
     background: #ffffff !important;
-    color: #2c1e10 !important;
+    color: #0f2419 !important;
   }
   *,
   *::before,
@@ -1586,12 +1586,30 @@ pre.md-meta-block::after {
   #write {
     padding: 0 !important;
     max-width: 100% !important;
+    color: #0f2419 !important;
+  }
+  #write p, #write li, #write td, #write a {
+    color: #0f2419 !important;
+  }
+  #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+    color: #0f2419 !important;
+    background: transparent !important;
+  }
+  #write blockquote,
+  .md-fences,
+  .cm-s-inner.CodeMirror,
+  .CodeMirror-gutters,
+  pre.md-meta-block,
+  .md-toc {
+    background: #f0fdf4 !important;
+    color: #0f2419 !important;
+    border: 1px solid #bbf7d0 !important;
+  }
+  #write table th {
+    background: #dcfce7 !important;
+    color: #0f2419 !important;
   }
   #write hr {
-    background: linear-gradient(90deg, transparent, #999, transparent) !important;
-  }
-  .md-fences {
-    background: #fff7ed !important;
-    border: 1px solid #fed7aa !important;
+    background: linear-gradient(90deg, transparent, #666, transparent) !important;
   }
 }

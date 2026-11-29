@@ -2,6 +2,19 @@
 
 本项目的所有重要变更将记录在此文件中。
 
+## [1.6.0] - 2026-11-29
+
+### 主题重做、命名统一与宽屏变体 (Redesign, Naming Unification & Widescreen)
+- **全量统一规范命名（21 基础 + 15 宽屏 = 36 个主题文件）**：
+  - 统一去除 `visonic-` 前缀并按 `<系列>-<名称>.css` 规则整理归类：`egoism-*`（6 款）、`glass-*`（2 款）、`master-*`（6 款）、`streamer-*`（7 款），满足 Typora 小写 ASCII 命名规范并实现菜单自动分系列聚组。
+  - 更新 `install.sh`、`一键安装主题.bat`、`README.md` 与 `tests/test_distribution.py` 默认主题桥接为 `streamer-nebula.css`。
+- **彻底重做 `master-aurora.css`（原 `spatial-aurora.css`）**：
+  - 全新「北境极光 × visionOS 极简琉璃」视觉设计：顶部柔和天幕极光柔光与深邃 `#070b12` 底色，移除冗余外框标题与 HUD 装饰，改用流光文字渐变 + 极细极光下划线、visionOS 半透明磨砂引用与表格卡片、青碧/天蓝代码语法高亮及完整 UI 控件适配。
+- **彻底重构 `streamer-indigo.css` 配色（告别与 Nebula 紫调重复）**：
+  - 全面替换为「曜金深海（Abyssal Teal & Liquid Gold）」配色体系：深海墨蓝底色（`#071015`）搭配流金主色（`#f5b942`）与碧青副色（`#14b8a6` / `#2dd4bf`），形成鲜明的深海青金撞色辨识度。
+- **新增 15 款 `*-wide.css` 宽屏无边框版主题**：
+  - 为除原生全宽的 Egoism 外的全部 15 款主题（`master-*`、`streamer-*`、`glass-*`）提供通过 `@import` 零冗余继承的 `-wide.css` 宽屏变体，取消正文窄栏限制以充分利用宽屏空间。
+
 ## [1.5.2] - 2026-11-29
 
 ### 修复与样式 / 动画优化 (Theme Audit & Polish)

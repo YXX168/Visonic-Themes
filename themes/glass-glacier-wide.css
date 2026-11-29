@@ -1,0 +1,23 @@
+/*
+ * Glass Glacier (Wide) — 宽屏无边框视图
+ * 基于 glass-glacier.css，取消正文窄栏限制以充分利用宽屏空间
+ */
+@import "./glass-glacier.css";
+
+:root {
+  --max-width: 100%;
+  --v-max-width: 100%;
+}
+
+#write {
+  max-width: 100% !important;
+  padding-left: clamp(24px, 3vw, 56px) !important;
+  padding-right: clamp(24px, 3vw, 56px) !important;
+}
+
+@media print {
+  #write {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}

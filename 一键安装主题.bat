@@ -12,10 +12,10 @@ echo.
 set "SCRIPT_DIR=%~dp0"
 set "THEME_DIR=%APPDATA%\Typora\themes"
 set "SOURCE_DIR=%SCRIPT_DIR%themes"
-set "DEFAULT_THEME=visonic-streamer-nebula"
+set "DEFAULT_THEME=streamer-nebula"
 set "DEFAULT_BRIDGE=%THEME_DIR%\github.user.css"
 
-if not exist "%SOURCE_DIR%\visonic-*.css" (
+if not exist "%SOURCE_DIR%\*.css" (
     set "SOURCE_DIR=%SCRIPT_DIR%"
 )
 
@@ -57,10 +57,10 @@ if !errorlevel! equ 0 (
 echo Select install mode / 请选择安装模式:
 echo.
 echo   [1] Clean install (Backup and replace theme folder)
-echo       清爽全新安装（自动备份已有主题，清空后全新安装 21 款主题：15 款 Visonic + 6 款 Masterpiece 典藏主题）
+echo       清爽全新安装（自动备份已有主题，清空后全新安装 36 个主题文件：21 款基础主题 + 15 款宽屏版）
 echo.
 echo   [2] Keep existing themes and add/update Visonic themes (Recommended)
-echo       保留现有主题（不删除其他主题，新增并覆盖 21 款主题：15 款 Visonic + 6 款 Masterpiece 典藏主题，推荐）
+echo       保留现有主题（不删除其他主题，新增并覆盖 36 个主题文件：21 款基础主题 + 15 款宽屏版，推荐）
 echo.
 choice /c 12 /n /m "Type 1 or 2 [输入 1 或 2]: "
 if errorlevel 2 (

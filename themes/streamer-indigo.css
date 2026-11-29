@@ -8,10 +8,10 @@
  * ║  ██║     ██║███████╗██║   ██║  ██║██║  ██║╚███╔███╔╝ ██║  ██║      ║
  * ║  ╚═╝     ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚══╝╚══╝  ╚═╝  ╚═╝      ║
  * ║                                                                      ║
- * ║         —— Streamer · Indigo（靛蓝） ——                                  ║
+ * ║         —— Streamer · Indigo（曜金深海） ——                                  ║
  * ║                                                                      ║
  * ║  Version:  1.0.0                                                     ║
- * ║  Style:    Premium Dark / Liquid Indigo / Oil-on-Water Iridescence   ║
+ * ║  Style:    Premium Dark / Abyssal Teal & Liquid Gold   ║
  * ║  Design:   Liquid light & shadow flowing effects — Visonic Streamer  ║
  * ║            series 7th variant. 30 keyframe animations, iridescent    ║
  * ║            gradients, glass morphism, aurora code bars.              ║
@@ -20,7 +20,7 @@
  * ║            electric cyan secondary, warm amber accent               ║
  * ║                                                                      ║
  * ║  Install:  Copy to Typora themes folder, restart and select          ║
- * ║            "Visonic - Streamer - Indigo" from the theme menu.         ║
+ * ║            "Streamer Indigo" from the theme menu.         ║
  * ║                                                                      ║
  * ║  Pure CSS  — No JS plugin, no LESS imports, no external resources   ║
  * ║                                                                      ║
@@ -85,12 +85,12 @@
 @keyframes h3DropletPulse {
   0%, 100% {
     transform: translateY(-50%) scale(1);
-    box-shadow: 0 0 4px rgba(139, 92, 246, 0.4), 0 0 8px rgba(99, 102, 241, 0.15);
+    box-shadow: 0 0 4px rgba(245, 185, 66, 0.4), 0 0 8px rgba(20, 184, 166, 0.15);
     opacity: 0.7;
   }
   50% {
     transform: translateY(-50%) scale(1.25);
-    box-shadow: 0 0 8px rgba(139, 92, 246, 0.6), 0 0 16px rgba(99, 102, 241, 0.3), 0 0 24px rgba(34, 211, 238, 0.1);
+    box-shadow: 0 0 8px rgba(245, 185, 66, 0.6), 0 0 16px rgba(20, 184, 166, 0.3), 0 0 24px rgba(45, 212, 191, 0.1);
     opacity: 1;
   }
 }
@@ -108,24 +108,24 @@
 /* --- 1.10 Blockquote Liquid Border Flow --- */
 @keyframes bqLiquidBorder {
   0%, 100% {
-    border-color: rgba(139, 92, 246, 0.15);
+    border-color: rgba(245, 185, 66, 0.15);
     box-shadow: 0 0 0 transparent, inset 0 0 0 transparent;
   }
   20% {
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.06), inset 0 0 8px rgba(99, 102, 241, 0.02);
+    border-color: rgba(20, 184, 166, 0.3);
+    box-shadow: 0 0 12px rgba(245, 185, 66, 0.06), inset 0 0 8px rgba(20, 184, 166, 0.02);
   }
   40% {
-    border-color: rgba(34, 211, 238, 0.25);
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.08), inset 0 0 12px rgba(34, 211, 238, 0.03);
+    border-color: rgba(45, 212, 191, 0.25);
+    box-shadow: 0 0 16px rgba(45, 212, 191, 0.08), inset 0 0 12px rgba(45, 212, 191, 0.03);
   }
   60% {
     border-color: rgba(245, 158, 11, 0.2);
     box-shadow: 0 0 12px rgba(245, 158, 11, 0.06), inset 0 0 8px rgba(245, 158, 11, 0.02);
   }
   80% {
-    border-color: rgba(139, 92, 246, 0.3);
-    box-shadow: 0 0 14px rgba(139, 92, 246, 0.07), inset 0 0 10px rgba(139, 92, 246, 0.025);
+    border-color: rgba(245, 185, 66, 0.3);
+    box-shadow: 0 0 14px rgba(245, 185, 66, 0.07), inset 0 0 10px rgba(245, 185, 66, 0.025);
   }
 }
 
@@ -174,29 +174,29 @@
   0%, 100% {
     box-shadow:
       0 8px 24px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(139, 92, 246, 0.1),
-      0 0 20px rgba(139, 92, 246, 0.05);
+      0 0 0 1px rgba(245, 185, 66, 0.1),
+      0 0 20px rgba(245, 185, 66, 0.05);
   }
   25% {
     box-shadow:
       0 8px 24px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(99, 102, 241, 0.3),
-      0 0 30px rgba(99, 102, 241, 0.1),
-      0 0 50px rgba(99, 102, 241, 0.05);
+      0 0 0 1px rgba(20, 184, 166, 0.3),
+      0 0 30px rgba(20, 184, 166, 0.1),
+      0 0 50px rgba(20, 184, 166, 0.05);
   }
   50% {
     box-shadow:
       0 8px 24px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(34, 211, 238, 0.3),
-      0 0 35px rgba(34, 211, 238, 0.12),
-      0 0 60px rgba(34, 211, 238, 0.06);
+      0 0 0 1px rgba(45, 212, 191, 0.3),
+      0 0 35px rgba(45, 212, 191, 0.12),
+      0 0 60px rgba(45, 212, 191, 0.06);
   }
   75% {
     box-shadow:
       0 8px 24px rgba(0, 0, 0, 0.3),
       0 0 0 1px rgba(245, 158, 11, 0.2),
-      0 0 25px rgba(139, 92, 246, 0.08),
-      0 0 45px rgba(139, 92, 246, 0.04);
+      0 0 25px rgba(245, 185, 66, 0.08),
+      0 0 45px rgba(245, 185, 66, 0.04);
   }
 }
 
@@ -226,44 +226,44 @@
 @keyframes taskCheckFill {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.4);
   }
   30% {
     transform: scale(1.2);
-    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+    box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.15);
   }
   60% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.08);
+    box-shadow: 0 0 0 6px rgba(20, 184, 166, 0.08);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+    box-shadow: 0 0 0 10px rgba(245, 185, 66, 0);
   }
 }
 
 /* --- 1.23 Task Check Ripple --- */
 @keyframes taskCheckRipple {
   0% {
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 0 6px rgba(245, 185, 66, 0.1);
   }
   100% {
-    box-shadow: 0 0 0 12px rgba(139, 92, 246, 0);
+    box-shadow: 0 0 0 12px rgba(245, 185, 66, 0);
   }
 }
 
 /* --- 1.24 Inline Code Liquid Capsule --- */
 @keyframes codeCapsuleShimmer {
   0%, 100% {
-    border-color: rgba(139, 92, 246, 0.15);
+    border-color: rgba(245, 185, 66, 0.15);
     box-shadow: 0 0 4px transparent;
   }
   50% {
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 0 8px rgba(139, 92, 246, 0.08);
+    border-color: rgba(20, 184, 166, 0.3);
+    box-shadow: 0 0 8px rgba(245, 185, 66, 0.08);
   }
 }
 
@@ -290,16 +290,16 @@
 /* --- 1.30 Focus Glow Ring --- */
 @keyframes focusGlowRing {
   0%, 100% {
-    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2), 0 0 0 4px rgba(139, 92, 246, 0.05);
+    box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.2), 0 0 0 4px rgba(245, 185, 66, 0.05);
   }
   50% {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35), 0 0 0 6px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35), 0 0 0 6px rgba(20, 184, 166, 0.1);
   }
 }
 
 
 /* ========================================================================
-   SECTION 2: ROOT VARIABLES — Liquid Indigo Design System
+   SECTION 2: ROOT VARIABLES — Abyssal Teal & Liquid Gold Design System
    ======================================================================== */
 
 :root {
@@ -307,38 +307,38 @@
   --v-max-width: 900px;
 
   /* --- 2.1b Typora Standard Tokens --- */
-  --bg-color: #0b0d17;
-  --side-bar-bg-color: #0f1120;
-  --text-color: #e2e8f0;
-  --control-text-color: #94a3b8;
-  --primary-color: #8b5cf6;
-  --select-text-bg-color: rgba(139, 92, 246, 0.35);
-  --search-select-bg-color: rgba(34, 211, 238, 0.3);
-  --item-hover-bg-color: rgba(139, 92, 246, 0.1);
-  --item-hover-text-color: #a78bfa;
-  --active-file-bg-color: rgba(139, 92, 246, 0.15);
-  --active-file-border-color: #8b5cf6;
+  --bg-color: #071015;
+  --side-bar-bg-color: #0a151c;
+  --text-color: #e6f1f5;
+  --control-text-color: #94b0be;
+  --primary-color: #f5b942;
+  --select-text-bg-color: rgba(245, 185, 66, 0.35);
+  --search-select-bg-color: rgba(45, 212, 191, 0.3);
+  --item-hover-bg-color: rgba(245, 185, 66, 0.1);
+  --item-hover-text-color: #fbbf24;
+  --active-file-bg-color: rgba(245, 185, 66, 0.15);
+  --active-file-border-color: #f5b942;
   --active-file-text-color: #ffffff;
-  --window-border: 1px solid rgba(139, 92, 246, 0.15);
-  --rawblock-edit-panel-bd: rgba(139, 92, 246, 0.2);
+  --window-border: 1px solid rgba(245, 185, 66, 0.15);
+  --rawblock-edit-panel-bd: rgba(245, 185, 66, 0.2);
   --mermaid-theme: dark;
 
   /* --- 2.2 Core Background & Foreground --- */
-  --bg-primary: #0b0d17;
-  --bg-secondary: #0f1120;
-  --bg-tertiary: #141729;
-  --bg-elevated: #181b2e;
-  --bg-surface: #1c2035;
-  --fg-primary: #e2e8f0;
-  --fg-secondary: #94a3b8;
-  --fg-muted: #64748b;
-  --fg-dim: #475569;
+  --bg-primary: #071015;
+  --bg-secondary: #0a151c;
+  --bg-tertiary: #0e1d26;
+  --bg-elevated: #122430;
+  --bg-surface: #162c3a;
+  --fg-primary: #e6f1f5;
+  --fg-secondary: #94b0be;
+  --fg-muted: #5e7b86;
+  --fg-dim: #46636e;
 
-  /* --- 2.3 Brand Colors — Liquid Indigo --- */
-  --vi-purple: #8b5cf6;
-  --vi-indigo: #6366f1;
-  --vi-violet: #7c3aed;
-  --vi-cyan: #22d3ee;
+  /* --- 2.3 Brand Colors — Abyssal Teal & Liquid Gold --- */
+  --vi-purple: #f5b942;
+  --vi-indigo: #14b8a6;
+  --vi-violet: #d97706;
+  --vi-cyan: #2dd4bf;
   --vi-teal: #14b8a6;
   --vi-amber: #f59e0b;
   --vi-rose: #f43f5e;
@@ -352,31 +352,31 @@
   --color-accent: var(--vi-amber);
 
   /* --- 2.5 Glow System --- */
-  --glow-primary: rgba(139, 92, 246, 0.5);
-  --glow-secondary: rgba(99, 102, 241, 0.5);
-  --glow-cyan: rgba(34, 211, 238, 0.5);
+  --glow-primary: rgba(245, 185, 66, 0.5);
+  --glow-secondary: rgba(20, 184, 166, 0.5);
+  --glow-cyan: rgba(45, 212, 191, 0.5);
   --glow-amber: rgba(245, 158, 11, 0.5);
-  --glow-soft: rgba(139, 92, 246, 0.08);
+  --glow-soft: rgba(245, 185, 66, 0.08);
   --glow-text: 0 0 8px var(--glow-primary);
   --glow-text-intense: 0 0 12px var(--glow-primary), 0 0 24px var(--glow-secondary);
   --glow-box: 0 0 8px var(--glow-primary);
-  --glow-box-intense: 0 0 16px var(--glow-primary), 0 0 32px var(--glow-secondary), 0 0 48px rgba(34, 211, 238, 0.15);
+  --glow-box-intense: 0 0 16px var(--glow-primary), 0 0 32px var(--glow-secondary), 0 0 48px rgba(45, 212, 191, 0.15);
 
   /* --- 2.6 Border Colors --- */
-  --border-default: rgba(139, 92, 246, 0.12);
-  --border-subtle: rgba(139, 92, 246, 0.06);
-  --border-hover: rgba(139, 92, 246, 0.25);
-  --border-focus: rgba(139, 92, 246, 0.4);
+  --border-default: rgba(245, 185, 66, 0.12);
+  --border-subtle: rgba(245, 185, 66, 0.06);
+  --border-hover: rgba(245, 185, 66, 0.25);
+  --border-focus: rgba(245, 185, 66, 0.4);
 
   /* --- 2.7 Surface Colors (VLOOK-inspired) --- */
-  --surface-panel: rgba(139, 92, 246, 0.03);
-  --surface-panel-hover: rgba(139, 92, 246, 0.06);
-  --surface-blockquote: rgba(139, 92, 246, 0.02);
-  --surface-code: #0d0f1a;
-  --surface-code-gutter: #0d0f1a;
-  --surface-table-header: rgba(139, 92, 246, 0.06);
-  --surface-table-alt: rgba(139, 92, 246, 0.02);
-  --surface-table-hover: rgba(139, 92, 246, 0.05);
+  --surface-panel: rgba(245, 185, 66, 0.03);
+  --surface-panel-hover: rgba(245, 185, 66, 0.06);
+  --surface-blockquote: rgba(245, 185, 66, 0.02);
+  --surface-code: #081218;
+  --surface-code-gutter: #081218;
+  --surface-table-header: rgba(245, 185, 66, 0.06);
+  --surface-table-alt: rgba(245, 185, 66, 0.02);
+  --surface-table-hover: rgba(245, 185, 66, 0.05);
 
   /* --- 2.8 Typography --- */
   --font-body: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
@@ -411,24 +411,24 @@
   --radius-full: 9999px;
 
   /* --- 2.11 Code Syntax Colors --- */
-  --code-keyword: #c792ea;
-  --code-variable: #e2e8f0;
-  --code-function: #8b5cf6;
-  --code-param: #7fdbca;
-  --code-string: #ecc48d;
-  --code-comment: #546e7a;
-  --code-type: #22d3ee;
-  --code-property: #80cbc4;
-  --code-number: #f78c6c;
-  --code-meta: #8b5cf6;
-  --code-operator: #c792ea;
-  --code-tag: #c792ea;
-  --code-attribute: #22d3ee;
-  --code-builtin: #6366f1;
-  --code-selected: rgba(139, 92, 246, 0.25);
+  --code-keyword: #f5b942;
+  --code-variable: #e6f1f5;
+  --code-function: #f5b942;
+  --code-param: #5eead4;
+  --code-string: #fdba74;
+  --code-comment: #5e7b86;
+  --code-type: #2dd4bf;
+  --code-property: #99f6e4;
+  --code-number: #fb7185;
+  --code-meta: #f5b942;
+  --code-operator: #f5b942;
+  --code-tag: #f5b942;
+  --code-attribute: #2dd4bf;
+  --code-builtin: #14b8a6;
+  --code-selected: rgba(245, 185, 66, 0.25);
 
   /* --- 2.12 UI Element Colors --- */
-  --selection-bg: rgba(139, 92, 246, 0.35);
+  --selection-bg: rgba(245, 185, 66, 0.35);
   --selection-fg: #ffffff;
   --scrollbar-thumb: linear-gradient(180deg, var(--vi-purple), var(--vi-indigo));
   --scrollbar-thumb-hover: var(--vi-purple);
@@ -453,8 +453,8 @@
   --ac-cy-bg: rgba(6, 182, 212, 0.08);
   --ac-bu: #3b82f6;
   --ac-bu-bg: rgba(59, 130, 246, 0.08);
-  --ac-vn: #8b5cf6;
-  --ac-vn-bg: rgba(139, 92, 246, 0.08);
+  --ac-vn: #f5b942;
+  --ac-vn-bg: rgba(245, 185, 66, 0.08);
   --ac-pu: #a855f7;
   --ac-pu-bg: rgba(168, 85, 247, 0.08);
   --ac-ro: #f43f5e;
@@ -463,19 +463,19 @@
   --ac-pk-bg: rgba(236, 72, 153, 0.08);
   --ac-sk: #38bdf8;
   --ac-sk-bg: rgba(56, 189, 248, 0.08);
-  --ac-gy: #94a3b8;
+  --ac-gy: #94b0be;
   --ac-gy-bg: rgba(148, 163, 184, 0.08);
   --ac-aq: #2dd4bf;
   --ac-aq-bg: rgba(45, 212, 191, 0.08);
-  --ac-la: #a78bfa;
-  --ac-la-bg: rgba(167, 139, 250, 0.08);
+  --ac-la: #fbbf24;
+  --ac-la-bg: rgba(45, 212, 191, 0.08);
 
   /* --- 2.15 Liquid Gradient Presets --- */
-  --gradient-liquid: linear-gradient(135deg, #8b5cf6, #6366f1, #22d3ee, #8b5cf6);
-  --gradient-aurora: linear-gradient(90deg, #8b5cf6, #6366f1, #22d3ee, #14b8a6, #f59e0b, #8b5cf6);
-  --gradient-iridescent: linear-gradient(135deg, #8b5cf6, #6366f1, #3b82f6, #06b6d4, #8b5cf6);
+  --gradient-liquid: linear-gradient(135deg, #f5b942, #14b8a6, #2dd4bf, #f5b942);
+  --gradient-aurora: linear-gradient(90deg, #f5b942, #14b8a6, #2dd4bf, #14b8a6, #f59e0b, #f5b942);
+  --gradient-iridescent: linear-gradient(135deg, #f5b942, #14b8a6, #3b82f6, #06b6d4, #f5b942);
   --gradient-warm: linear-gradient(135deg, #f59e0b, #f97316, #ef4444);
-  --gradient-metal: linear-gradient(135deg, #94a3b8, #e2e8f0, #94a3b8, #64748b);
+  --gradient-metal: linear-gradient(135deg, #94b0be, #e6f1f5, #94b0be, #5e7b86);
 }
 
 
@@ -521,9 +521,9 @@ body {
   pointer-events: none;
   z-index: -2;
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.045), transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.035), transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(34, 211, 238, 0.025), transparent 50%);
+    radial-gradient(ellipse at 20% 50%, rgba(245, 185, 66, 0.045), transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(20, 184, 166, 0.035), transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(45, 212, 191, 0.025), transparent 50%);
   will-change: transform;
   animation: liquidBgShift 20s ease-in-out infinite;
 }
@@ -538,7 +538,7 @@ body {
   bottom: 0;
   pointer-events: none;
   z-index: -1;
-  background-image: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0.8px, transparent 0.8px);
+  background-image: radial-gradient(circle, rgba(245, 185, 66, 0.07) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
   opacity: 0.02;
   animation: liquidTextureFloat 12s ease-in-out infinite;
@@ -603,14 +603,13 @@ body {
   letter-spacing: 3px;
   background: linear-gradient(
     90deg,
-    #e2e8f0 0%,
-    #c7d2fe 15%,
-    #e2e8f0 25%,
-    #a78bfa 40%,
-    #e2e8f0 55%,
-    #67e8f9 70%,
-    #e2e8f0 85%,
-    #c7d2fe 100%
+    #f8fafc 0%,
+    #fde68a 16%,
+    #f5b942 32%,
+    #e6f1f5 50%,
+    #2dd4bf 68%,
+    #fde68a 84%,
+    #f8fafc 100%
   );
   background-size: 300% 100%;
   -webkit-background-clip: text;
@@ -666,8 +665,8 @@ body {
   cursor: default;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background-color: rgba(139, 92, 246, 0.02);
-  background-image: radial-gradient(ellipse at left center, rgba(139, 92, 246, 0.08), transparent 65%);
+  background-color: rgba(245, 185, 66, 0.02);
+  background-image: radial-gradient(ellipse at left center, rgba(245, 185, 66, 0.08), transparent 65%);
   background-repeat: no-repeat;
   border-top: 1px solid var(--border-subtle);
   border-right: 1px solid transparent;
@@ -702,7 +701,7 @@ body {
 #write h2:hover,
 #write h2.md-focus {
   color: var(--vi-cyan);
-  background-image: radial-gradient(ellipse at left center, rgba(139, 92, 246, 0.15), transparent 70%);
+  background-image: radial-gradient(ellipse at left center, rgba(245, 185, 66, 0.15), transparent 70%);
   border-bottom-color: var(--border-hover);
   text-shadow: 0 0 12px var(--glow-primary);
   transform: translateY(-1px);
@@ -868,7 +867,7 @@ body {
   border-bottom: 2px solid transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  text-shadow: 0 0 2px rgba(139, 92, 246, 0.15);
+  text-shadow: 0 0 2px rgba(245, 185, 66, 0.15);
   transition: all var(--transition-fast);
 }
 
@@ -877,9 +876,9 @@ body {
   border-bottom-color: var(--vi-purple);
   background: linear-gradient(90deg,
     transparent,
-    rgba(139, 92, 246, 0.08),
-    rgba(99, 102, 241, 0.12),
-    rgba(139, 92, 246, 0.08),
+    rgba(245, 185, 66, 0.08),
+    rgba(20, 184, 166, 0.12),
+    rgba(245, 185, 66, 0.08),
     transparent
   );
   background-size: 300% 100%;
@@ -898,8 +897,8 @@ body {
   background-image: linear-gradient(
     -45deg,
     transparent 30%,
-    rgba(99, 102, 241, 0.3) 30%,
-    rgba(99, 102, 241, 0.3) 70%,
+    rgba(20, 184, 166, 0.3) 30%,
+    rgba(20, 184, 166, 0.3) 70%,
     transparent 70%
   );
   transition: color 0.2s ease, background-image 0.2s ease;
@@ -996,7 +995,7 @@ body {
   margin: 0 -2px;
   border-radius: var(--radius-sm);
   background: none;
-  border-bottom: 1.5px solid rgba(139, 92, 246, 0.3);
+  border-bottom: 1.5px solid rgba(245, 185, 66, 0.3);
   transition: all var(--transition-fast);
   position: relative;
 }
@@ -1007,9 +1006,9 @@ body {
   border-bottom-color: transparent;
   background: linear-gradient(90deg,
     transparent,
-    rgba(139, 92, 246, 0.12),
-    rgba(99, 102, 241, 0.18),
-    rgba(34, 211, 238, 0.08),
+    rgba(245, 185, 66, 0.12),
+    rgba(20, 184, 166, 0.18),
+    rgba(45, 212, 191, 0.08),
     transparent
   );
   background-size: 300% 100%;
@@ -1127,15 +1126,15 @@ li.md-list-item {
   height: 1.2rem;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.3);
-  border: 2px solid rgba(139, 92, 246, 0.3);
+  border: 2px solid rgba(245, 185, 66, 0.3);
   transition: all var(--transition-bounce);
   box-sizing: border-box;
 }
 
 .task-list-item input:hover::before,
 .md-task-list-item input:hover::before {
-  border-color: rgba(139, 92, 246, 0.6);
-  box-shadow: 0 0 8px rgba(139, 92, 246, 0.15);
+  border-color: rgba(245, 185, 66, 0.6);
+  box-shadow: 0 0 8px rgba(245, 185, 66, 0.15);
 }
 
 .task-list-item input:checked::before,
@@ -1143,8 +1142,8 @@ li.md-list-item {
 .md-task-list-item input:checked::before,
 .md-task-list-item input[checked]::before {
   border: 1.5px solid var(--vi-purple);
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.15));
-  box-shadow: 0 0 10px var(--glow-primary), inset 0 0 6px rgba(139, 92, 246, 0.25);
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.2), rgba(20, 184, 166, 0.15));
+  box-shadow: 0 0 10px var(--glow-primary), inset 0 0 6px rgba(245, 185, 66, 0.25);
   animation: taskCheckFill 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
 }
 
@@ -1180,8 +1179,8 @@ li.md-list-item {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   background-image: linear-gradient(
-    rgba(139, 92, 246, 0.25),
-    rgba(139, 92, 246, 0.25)
+    rgba(245, 185, 66, 0.25),
+    rgba(245, 185, 66, 0.25)
   );
   background-position: 0 50%;
   background-size: 0 1.5px;
@@ -1222,7 +1221,7 @@ li.md-list-item {
 .md-fences.md-focus {
   z-index: 100;
   border-color: var(--border-focus);
-  box-shadow: 0 0 24px rgba(139, 92, 246, 0.08);
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.08);
 }
 
 /* --- 9.2 Language Label Bar --- */
@@ -1232,7 +1231,7 @@ li.md-list-item {
   text-align: right;
   padding-right: 16px;
   padding-left: 16px;
-  color: rgba(139, 92, 246, 0.45);
+  color: rgba(245, 185, 66, 0.45);
   display: block;
   height: 36px;
   line-height: 36px;
@@ -1243,14 +1242,14 @@ li.md-list-item {
   width: 100%;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   margin-bottom: 0;
-  background-color: rgba(139, 92, 246, 0.03);
+  background-color: rgba(245, 185, 66, 0.03);
   border-bottom: 1px solid var(--border-subtle);
   position: relative;
   transition: all var(--transition-fast);
 }
 
 .md-fences.md-focus:not([lang="mermaid"])::before {
-  background-color: rgba(139, 92, 246, 0.06);
+  background-color: rgba(245, 185, 66, 0.06);
   border-bottom-color: var(--border-default);
 }
 
@@ -1324,25 +1323,25 @@ pre.CodeMirror-line {
 }
 
 /* --- 9.6 Code Syntax Highlighting --- */
-.cm-keyword { color: #c792ea !important; font-weight: 700 !important; }
-.cm-variable { color: #e2e8f0 !important; }
-.cm-tag { color: #c792ea !important; font-weight: 700 !important; }
-.cm-variable-2 { color: #8b5cf6 !important; }
-.cm-variable-3 { color: #7fdbca !important; }
-.cm-def { color: #8b5cf6 !important; }
-.cm-attribute { color: #22d3ee !important; }
+.cm-keyword { color: #f5b942 !important; font-weight: 700 !important; }
+.cm-variable { color: #e6f1f5 !important; }
+.cm-tag { color: #f5b942 !important; font-weight: 700 !important; }
+.cm-variable-2 { color: #f5b942 !important; }
+.cm-variable-3 { color: #5eead4 !important; }
+.cm-def { color: #f5b942 !important; }
+.cm-attribute { color: #2dd4bf !important; }
 .cm-comment,
 .md-comment,
-.md-meta { color: #546e7a !important; font-style: italic; }
-.cm-string { color: #ecc48d !important; }
-.cm-link { color: #22d3ee !important; text-decoration: underline; }
-.cm-type { color: #22d3ee !important; font-style: italic; }
-.cm-property { color: #80cbc4 !important; }
-.cm-operator { color: #c792ea !important; }
-.cm-number { color: #f78c6c !important; }
-.cm-meta { color: #8b5cf6 !important; }
-.cm-builtin { color: #6366f1 !important; font-style: italic; }
-.cm-atom { color: #c792ea !important; font-weight: 700; }
+.md-meta { color: #5e7b86 !important; font-style: italic; }
+.cm-string { color: #fdba74 !important; }
+.cm-link { color: #2dd4bf !important; text-decoration: underline; }
+.cm-type { color: #2dd4bf !important; font-style: italic; }
+.cm-property { color: #99f6e4 !important; }
+.cm-operator { color: #f5b942 !important; }
+.cm-number { color: #fb7185 !important; }
+.cm-meta { color: #f5b942 !important; }
+.cm-builtin { color: #14b8a6 !important; font-style: italic; }
+.cm-atom { color: #f5b942 !important; font-weight: 700; }
 
 .CodeMirror-selected,
 .CodeMirror-selectedtext {
@@ -1354,9 +1353,9 @@ pre.CodeMirror-line {
   font-family: var(--font-code);
   font-size: 0.88em;
   letter-spacing: 0.3px;
-  background-color: rgba(139, 92, 246, 0.06);
+  background-color: rgba(245, 185, 66, 0.06);
   color: var(--vi-purple);
-  border: 1px solid rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(245, 185, 66, 0.15);
   padding: 2px 8px;
   margin: 0 2px;
   border-radius: var(--radius-md);
@@ -1365,10 +1364,10 @@ pre.CodeMirror-line {
 }
 
 #write code:hover {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.1));
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.15), rgba(20, 184, 166, 0.1));
   color: var(--vi-cyan);
   border-color: var(--vi-purple);
-  box-shadow: 0 0 16px rgba(139, 92, 246, 0.15), inset 0 0 8px rgba(139, 92, 246, 0.05);
+  box-shadow: 0 0 16px rgba(245, 185, 66, 0.15), inset 0 0 8px rgba(245, 185, 66, 0.05);
   transform: scale(1.05);
   animation: codeCapsuleShimmer 2.5s ease-in-out infinite;
   text-decoration: none;
@@ -1389,10 +1388,10 @@ pre.CodeMirror-line {
 
 /* --- 9.8 Keyboard Keys --- */
 #write kbd {
-  background-color: rgba(139, 92, 246, 0.06);
+  background-color: rgba(245, 185, 66, 0.06);
   color: var(--vi-purple);
   font-family: var(--font-code);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(245, 185, 66, 0.2);
   border-bottom-width: 3px;
   border-radius: var(--radius-md);
   display: inline-block;
@@ -1403,13 +1402,13 @@ pre.CodeMirror-line {
   font-size: 0.86em;
   font-weight: 600;
   transition: all 0.15s ease;
-  box-shadow: 0 2px 0 rgba(139, 92, 246, 0.1);
+  box-shadow: 0 2px 0 rgba(245, 185, 66, 0.1);
 }
 
 #write kbd:hover {
   border-bottom-width: 1px;
   transform: translateY(2px);
-  background-color: rgba(139, 92, 246, 0.12);
+  background-color: rgba(245, 185, 66, 0.12);
   box-shadow: 0 0 8px var(--glow-primary);
 }
 
@@ -1421,8 +1420,8 @@ pre.md-meta-block {
   font-size: 13px;
   color: var(--fg-secondary);
   line-height: 1.6;
-  background-color: rgba(139, 92, 246, 0.02);
-  border: 1.5px dashed rgba(139, 92, 246, 0.15);
+  background-color: rgba(245, 185, 66, 0.02);
+  border: 1.5px dashed rgba(245, 185, 66, 0.15);
   border-radius: var(--radius-lg);
   position: relative;
   transition: all var(--transition-normal);
@@ -1446,10 +1445,10 @@ pre.md-meta-block::after {
 }
 
 pre.md-meta-block:hover {
-  background-color: rgba(139, 92, 246, 0.04);
+  background-color: rgba(245, 185, 66, 0.04);
   border-style: solid;
   border-color: var(--vi-purple);
-  box-shadow: 0 0 24px rgba(139, 92, 246, 0.08), inset 0 0 20px rgba(139, 92, 246, 0.03);
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.08), inset 0 0 20px rgba(245, 185, 66, 0.03);
   transform: translateY(-2px);
 }
 
@@ -1487,9 +1486,9 @@ pre.md-meta-block:hover::after {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.03),
+    rgba(245, 185, 66, 0.03),
     rgba(255, 255, 255, 0.02),
-    rgba(139, 92, 246, 0.03),
+    rgba(245, 185, 66, 0.03),
     transparent
   );
   pointer-events: none;
@@ -1524,11 +1523,11 @@ pre.md-meta-block:hover::after {
 #write blockquote:hover,
 #write blockquote.md-focus {
   border-color: var(--border-hover);
-  background-color: rgba(139, 92, 246, 0.05);
+  background-color: rgba(245, 185, 66, 0.05);
   box-shadow:
-    0 0 24px rgba(139, 92, 246, 0.06),
+    0 0 24px rgba(245, 185, 66, 0.06),
     0 4px 20px rgba(0, 0, 0, 0.2),
-    inset 0 0 20px rgba(139, 92, 246, 0.02);
+    inset 0 0 20px rgba(245, 185, 66, 0.02);
   animation: bqLiquidBorder 5s ease-in-out infinite;
 }
 
@@ -1546,8 +1545,8 @@ pre.md-meta-block:hover::after {
 /* Nested blockquotes */
 #write blockquote blockquote {
   margin: 12px 0;
-  background-color: rgba(99, 102, 241, 0.03);
-  border-color: rgba(99, 102, 241, 0.1);
+  background-color: rgba(20, 184, 166, 0.03);
+  border-color: rgba(20, 184, 166, 0.1);
 }
 
 #write blockquote blockquote::before {
@@ -1566,13 +1565,13 @@ pre.md-meta-block:hover::after {
   height: 1px;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(139, 92, 246, 0.15) 10%,
+    rgba(245, 185, 66, 0.15) 10%,
     var(--vi-purple) 25%,
     var(--vi-indigo) 35%,
     var(--vi-cyan) 50%,
     var(--vi-indigo) 65%,
     var(--vi-purple) 75%,
-    rgba(139, 92, 246, 0.15) 90%,
+    rgba(245, 185, 66, 0.15) 90%,
     transparent 100%
   );
   background-size: 200% 100%;
@@ -1638,11 +1637,11 @@ pre.md-meta-block:hover::after {
   background: var(--surface-table-header);
   background-image: linear-gradient(
     90deg,
-    rgba(139, 92, 246, 0.08),
-    rgba(99, 102, 241, 0.06),
-    rgba(34, 211, 238, 0.04),
-    rgba(99, 102, 241, 0.06),
-    rgba(139, 92, 246, 0.08)
+    rgba(245, 185, 66, 0.08),
+    rgba(20, 184, 166, 0.06),
+    rgba(45, 212, 191, 0.04),
+    rgba(20, 184, 166, 0.06),
+    rgba(245, 185, 66, 0.08)
   );
   background-size: 200% 100%;
   color: var(--vi-purple);
@@ -1659,7 +1658,7 @@ pre.md-meta-block:hover::after {
   padding: 10px 16px;
   color: var(--fg-secondary);
   border-bottom: 1px solid var(--border-subtle);
-  border-right: 1px solid rgba(139, 92, 246, 0.03);
+  border-right: 1px solid rgba(245, 185, 66, 0.03);
   transition: all var(--transition-fast);
 }
 
@@ -1689,9 +1688,9 @@ pre.md-meta-block:hover::after {
 
 #write table tbody tr:hover td:first-child {
   background-image: linear-gradient(90deg,
-    rgba(139, 92, 246, 0.1),
-    rgba(99, 102, 241, 0.06),
-    rgba(34, 211, 238, 0.03),
+    rgba(245, 185, 66, 0.1),
+    rgba(20, 184, 166, 0.06),
+    rgba(45, 212, 191, 0.03),
     transparent
   );
   background-size: 300% 100%;
@@ -1728,7 +1727,7 @@ pre.md-meta-block:hover::after {
 #write img:hover {
   filter: brightness(1.05) contrast(1.03);
   transform: scale(1.02);
-  border-color: rgba(139, 92, 246, 0.2);
+  border-color: rgba(245, 185, 66, 0.2);
   animation: imgIridescentAura 3s ease-in-out infinite;
   z-index: 10;
 }
@@ -1770,7 +1769,7 @@ pre.md-meta-block:hover::after {
 }
 
 .md-toc:hover {
-  box-shadow: 0 0 28px rgba(139, 92, 246, 0.06), 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 28px rgba(245, 185, 66, 0.06), 0 4px 20px rgba(0, 0, 0, 0.2);
   border-color: var(--border-hover);
   transform: translateY(-2px);
 }
@@ -1884,7 +1883,7 @@ pre.md-meta-block:hover::after {
 
 .md-alert-text-note {
   color: var(--vi-purple);
-  background: rgba(139, 92, 246, 0.12);
+  background: rgba(245, 185, 66, 0.12);
 }
 
 /* TIP — Cyan */
@@ -1895,7 +1894,7 @@ pre.md-meta-block:hover::after {
 
 .md-alert-text-tip {
   color: var(--vi-cyan);
-  background: rgba(34, 211, 238, 0.12);
+  background: rgba(45, 212, 191, 0.12);
 }
 
 /* WARNING — Amber */
@@ -1946,15 +1945,15 @@ pre.md-meta-block:hover::after {
   font-size: 9px;
   padding: 2px 6px;
   color: var(--vi-purple);
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(245, 185, 66, 0.1);
   border-radius: 50%;
   cursor: pointer;
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(245, 185, 66, 0.2);
   transition: all var(--transition-fast);
 }
 
 #write sup.md-footnote:hover {
-  background: rgba(139, 92, 246, 0.2);
+  background: rgba(245, 185, 66, 0.2);
   box-shadow: 0 0 10px var(--glow-primary);
 }
 
@@ -2064,7 +2063,7 @@ span.file-node-title {
   font-weight: bolder;
   border-left: 3px solid var(--vi-purple);
   border-color: var(--vi-purple);
-  background: rgba(139, 92, 246, 0.05);
+  background: rgba(245, 185, 66, 0.05);
 }
 
 .active-tab-files #info-panel-tab-file .info-panel-tab-border,
@@ -2184,7 +2183,7 @@ span.file-node-title {
 }
 
 .file-tree-node .file-node-background:hover {
-  background: rgba(139, 92, 246, 0.05);
+  background: rgba(245, 185, 66, 0.05);
 }
 
 
@@ -2357,33 +2356,33 @@ span.file-node-title {
   background: rgba(15, 17, 32, 0.88) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(139, 92, 246, 0.16);
+  border-bottom: 1px solid rgba(245, 185, 66, 0.16);
   color: var(--fg-primary);
 }
 #md-searchpanel {
   background: rgba(15, 17, 32, 0.94) !important;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.22) !important;
+  border-bottom: 1px solid rgba(245, 185, 66, 0.22) !important;
   color: var(--fg-primary) !important;
 }
 #md-searchpanel input {
   background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(139, 92, 246, 0.28) !important;
+  border: 1px solid rgba(245, 185, 66, 0.28) !important;
   color: var(--fg-primary) !important;
 }
 .outline-item:hover {
   border-radius: 6px;
-  background-color: rgba(139, 92, 246, 0.12);
+  background-color: rgba(245, 185, 66, 0.12);
 }
 .outline-item.active {
   border-radius: 6px;
   font-weight: 600;
   border-left: 3px solid var(--vi-purple);
-  background-color: rgba(139, 92, 246, 0.18);
+  background-color: rgba(245, 185, 66, 0.18);
 }
 .md-diagram-panel {
   border-radius: 10px;
-  background-color: rgba(139, 92, 246, 0.05);
-  border: 1px solid rgba(139, 92, 246, 0.18);
+  background-color: rgba(245, 185, 66, 0.05);
+  border: 1px solid rgba(245, 185, 66, 0.18);
   padding: 14px;
   margin: 18px 0;
 }
@@ -2397,7 +2396,7 @@ span.file-node-title {
   border-radius: 8px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(139, 92, 246, 0.22) !important;
+  border: 1px solid rgba(245, 185, 66, 0.22) !important;
   color: var(--fg-primary) !important;
 }
 .dropdown-menu > li > a,
@@ -2407,12 +2406,12 @@ span.file-node-title {
 .dropdown-menu > li > a:hover,
 .context-menu > li > a:hover,
 .dropdown-menu > .active > a {
-  background: rgba(139, 92, 246, 0.16) !important;
+  background: rgba(245, 185, 66, 0.16) !important;
   color: var(--vi-cyan) !important;
 }
 footer.ty-footer {
   background: rgba(15, 17, 32, 0.92) !important;
-  border-top: 1px solid rgba(139, 92, 246, 0.14) !important;
+  border-top: 1px solid rgba(245, 185, 66, 0.14) !important;
   color: var(--fg-secondary) !important;
 }
 
@@ -2475,7 +2474,7 @@ pre.md-meta-block::after {
     width: 80px !important;
   }
   #write h2::before {
-    background: #6366f1 !important;
+    background: #14b8a6 !important;
   }
   #write blockquote,
   .md-fences,
@@ -2485,13 +2484,13 @@ pre.md-meta-block::after {
   .md-toc {
     background: #f5f3ff !important;
     color: #1e1b4b !important;
-    border: 1px solid #c7d2fe !important;
+    border: 1px solid #fde68a !important;
   }
   #write table th {
     background: #ede9fe !important;
     color: #1e1b4b !important;
   }
   #write hr {
-    background: linear-gradient(90deg, transparent, #6366f1, transparent) !important;
+    background: linear-gradient(90deg, transparent, #14b8a6, transparent) !important;
   }
 }
