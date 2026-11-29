@@ -18,6 +18,13 @@
 }
 
 @font-face {
+  font-family: "Space Grotesk";
+  src: url("custom-fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("custom-fonts/JetBrainsMono-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -31,27 +38,40 @@
   font-display: swap;
 }
 
+@keyframes cyberHudPulse {
+  0%, 100% {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 240, 255, 0.12);
+  }
+  50% {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 240, 255, 0.18), inset 0 0 24px rgba(0, 240, 255, 0.2);
+  }
+}
+
+@keyframes cyberScanSweep {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
 :root {
   --bg-color: #070913;
   --side-bar-bg-color: #04050a;
   --text-color: #dbe4f0;
+  --control-text-color: #9cb1cc;
   --select-text-bg-color: rgba(0, 240, 255, 0.35);
+  --search-select-bg-color: rgba(255, 230, 0, 0.35);
   --item-hover-bg-color: #111628;
   --item-hover-text-color: #00f0ff;
   --active-file-bg-color: #161c36;
   --active-file-border-color: #00f0ff;
   --active-file-text-color: #ffffff;
   --primary-color: #00f0ff;
+  --window-border: 1px solid rgba(0, 240, 255, 0.2);
+  --rawblock-edit-panel-bd: rgba(0, 240, 255, 0.25);
+  --mermaid-theme: dark;
 }
 
-html, body {
+html {
   background-color: #070913 !important;
-  background-image: 
-    radial-gradient(circle at 10% 15%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 90% 85%, rgba(255, 0, 85, 0.1) 0%, transparent 45%),
-    radial-gradient(rgba(0, 240, 255, 0.18) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 28px 28px !important;
-  background-attachment: fixed !important;
   color: var(--text-color);
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 16px;
@@ -60,13 +80,32 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+body {
+  background: transparent !important;
+  color: var(--text-color);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #070913;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(255, 0, 85, 0.1) 0%, transparent 45%),
+    radial-gradient(rgba(0, 240, 255, 0.18) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
 content {
   background: transparent !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
 }
 
 #write {
@@ -115,6 +154,7 @@ content {
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 240, 255, 0.12);
   color: #ffffff;
+  animation: cyberHudPulse 6s ease-in-out infinite;
 }
 
 #write h1::before {
@@ -127,16 +167,19 @@ content {
   text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
   margin-bottom: 12px;
   text-transform: uppercase;
+  animation: cyberScanSweep 4s ease-in-out infinite;
 }
 
 #write h1 span {
   background: linear-gradient(90deg, #00f0ff 0%, #ffffff 45%, #ff0055 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.45));
 }
 
 #write h2 {
+  display: block;
   font-size: 1.55rem;
   margin: 2em 0 1em;
   padding: 8px 16px;
@@ -144,8 +187,6 @@ content {
   border-left: 4px solid #00f0ff;
   box-shadow: -4px 0 16px rgba(0, 240, 255, 0.6);
   color: #00f0ff;
-  display: flex;
-  align-items: center;
 }
 
 #write h2::before {
@@ -155,14 +196,14 @@ content {
   margin-right: 12px;
   font-size: 1rem;
   text-shadow: 0 0 8px #ffe600;
+  vertical-align: baseline;
 }
 
 #write h3 {
+  display: block;
   font-size: 1.25rem;
   margin: 1.6em 0 0.8em;
   color: #ff0055;
-  display: flex;
-  align-items: center;
 }
 
 #write h3::before {
@@ -171,6 +212,7 @@ content {
   margin-right: 10px;
   font-size: 0.95rem;
   text-shadow: 0 0 8px #00f0ff;
+  vertical-align: baseline;
 }
 
 #write blockquote {
@@ -195,6 +237,7 @@ content {
   color: #00f0ff;
   opacity: 0.85;
   margin-bottom: 8px;
+  pointer-events: none;
 }
 
 #write pre.md-fences {
@@ -208,6 +251,7 @@ content {
   font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
   font-size: 0.92rem;
   line-height: 1.7;
+  color: #dbe4f0;
 }
 
 #write pre.md-fences::before {
@@ -220,9 +264,10 @@ content {
   border-radius: 50%;
   background: #ff5f56;
   box-shadow: 19px 0 0 #ffbd2e, 38px 0 0 #27c93f, 0 0 8px #ff5f56, 19px 0 8px #ffbd2e, 38px 0 8px #27c93f;
+  pointer-events: none;
 }
 
-#write pre.md-fences[lang]::after {
+#write pre.md-fences[lang]:not([lang=""])::after {
   content: attr(lang);
   position: absolute;
   top: 12px;
@@ -238,6 +283,43 @@ content {
   padding: 2px 10px;
   border-radius: 4px;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  pointer-events: none;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+  border-left: 2px solid #00f0ff !important;
+  z-index: 3;
+}
+
+.CodeMirror-selected,
+.CodeMirror-selectedtext {
+  background: rgba(0, 240, 255, 0.25) !important;
+}
+
+.CodeMirror-gutters {
+  background: transparent !important;
+  border-right: 1px solid rgba(0, 240, 255, 0.2) !important;
+}
+
+.CodeMirror-linenumber {
+  color: #57657d !important;
+}
+
+.code-tooltip {
+  background: #0b1020 !important;
+  border: 1px solid rgba(0, 240, 255, 0.35) !important;
+  color: #dbe4f0 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+#write pre code,
+#write .md-fences code {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
 }
 
 .cm-s-inner .cm-keyword { color: #ff0055 !important; font-weight: bold; }
@@ -306,13 +388,20 @@ content {
   color: #00f0ff;
   text-decoration: none;
   border-bottom: 1px dashed #00f0ff;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
 }
 
 #write a:hover {
   color: #ff0055;
   border-bottom: 1px solid #ff0055;
   text-shadow: 0 0 10px rgba(255, 0, 85, 0.8);
+}
+
+#write img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 240, 255, 0.15);
 }
 
 #write hr {
@@ -337,6 +426,16 @@ content {
 }
 
 /* Custom Task List Checkboxes */
+.task-list-item input,
+.md-task-list-item input {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none;
+  cursor: pointer;
+}
+
 .task-list-item input:before,
 .md-task-list-item input:before {
   content: "" !important;
@@ -352,11 +451,15 @@ content {
   margin-left: 0 !important;
   box-sizing: border-box !important;
   box-shadow: 0 0 8px rgba(0, 240, 255, 0.3) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .task-list-item input:checked:before,
 .task-list-item input[checked]:before,
-.html-for-mac .task-list-item input:checked:before {
+.md-task-list-item input:checked:before,
+.md-task-list-item input[checked]:before,
+.html-for-mac .task-list-item input:checked:before,
+.html-for-mac .md-task-list-item input:checked:before {
   content: "✓" !important;
   font-size: 11px !important;
   line-height: 14px !important;
@@ -365,6 +468,13 @@ content {
   background-color: #ff0055 !important;
   border-color: #ff0055 !important;
   box-shadow: 0 0 12px rgba(255, 0, 85, 0.8) !important;
+}
+
+.task-list-item input:checked + p,
+.md-task-list-item input:checked + p {
+  opacity: 0.6;
+  text-decoration: line-through;
+  text-decoration-color: rgba(0, 240, 255, 0.45);
 }
 
 /* ==================== YAML Front Matter / Meta Block ==================== */
@@ -447,4 +557,163 @@ content {
   margin-top: 3em;
   padding-top: 1.5em;
   color: #899ab3;
+}
+
+/* ==================== Typora UI Chrome ==================== */
+#typora-sidebar,
+.sidebar-content {
+  background-color: var(--side-bar-bg-color) !important;
+  color: var(--text-color);
+  border-right: 1px solid rgba(0, 240, 255, 0.18) !important;
+}
+
+.outline-item:hover {
+  background: rgba(0, 240, 255, 0.1) !important;
+  color: #00f0ff !important;
+  border-radius: 4px;
+}
+
+.outline-item.active {
+  color: #00f0ff !important;
+  font-weight: 700 !important;
+}
+
+#top-titlebar,
+header {
+  background: rgba(7, 9, 19, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+  color: var(--text-color);
+}
+
+#md-searchpanel {
+  background: rgba(7, 9, 19, 0.94) !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.25) !important;
+  color: var(--text-color) !important;
+}
+
+#md-searchpanel input {
+  background: #0d1222 !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+#typora-quick-open {
+  background: #0a0e1d !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  color: var(--text-color) !important;
+}
+
+.dropdown-menu,
+.context-menu {
+  background: rgba(8, 12, 24, 0.96) !important;
+  border: 1px solid rgba(0, 240, 255, 0.28) !important;
+  color: var(--text-color) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75) !important;
+}
+
+.dropdown-menu > li > a,
+.context-menu > li > a {
+  color: var(--text-color) !important;
+}
+
+.dropdown-menu > li > a:hover,
+.context-menu > li > a:hover,
+.dropdown-menu > .active > a {
+  background: rgba(0, 240, 255, 0.14) !important;
+  color: #00f0ff !important;
+}
+
+.modal-content {
+  background: #0a0e1d !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  color: var(--text-color) !important;
+}
+
+footer.ty-footer {
+  background: rgba(4, 5, 10, 0.9) !important;
+  border-top: 1px solid rgba(0, 240, 255, 0.14) !important;
+  color: #899ab3 !important;
+}
+
+.md-diagram-panel {
+  background: rgba(8, 12, 24, 0.85) !important;
+  border: 1px solid rgba(0, 240, 255, 0.28) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+}
+
+.md-math-block {
+  background: rgba(8, 12, 24, 0.65);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+::selection {
+  background: var(--select-text-bg-color);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #1a1f2c !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #write {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+    color: #111827 !important;
+    background: transparent !important;
+    clip-path: none !important;
+  }
+  #write h1 span {
+    background: none !important;
+    -webkit-text-fill-color: #111827 !important;
+    filter: none !important;
+  }
+  #write blockquote,
+  #write pre.md-fences,
+  #write pre.md-meta-block,
+  #write .md-toc,
+  #write table {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+  #write table th {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+  #write table td,
+  #write a {
+    color: #1e293b !important;
+  }
 }

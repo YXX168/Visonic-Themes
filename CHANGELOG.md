@@ -2,6 +2,28 @@
 
 本项目的所有重要变更将记录在此文件中。
 
+## [1.5.2] - 2026-11-29
+
+### 修复与样式 / 动画优化 (Theme Audit & Polish)
+- **Masterpiece 典藏系列（6 款）**：
+  - 移除 `cyberpunk-neon`、`kyoto-paper`、`spatial-aurora`、`synthwave-retro` 中 `content { left: 0; width: 100% }` 导致的侧边栏遮挡正文缺陷。
+  - 为 `cyberpunk-neon` 与 `synthwave-retro` 补全 `Space Grotesk` 本地 `@font-face` 声明；为 `spatial-aurora` 标题字体栈首位置入 `Syne`。
+  - 将全部 6 款主题 `h2`/`h3` 的 `display: flex` 改为常规块流排版，修复多行标题与行内格式断行错位。
+  - 修复 `kyoto-paper` 与 `spatial-aurora` 引用块左引号与首字重叠问题；统一禁用复选框原生外观并补全 `.md-task-list-item` 与完成态样式。
+  - 为全部 6 款主题的暗色代码块补全高对比光标（`.CodeMirror-cursor`）、选区、行号槽及 `obsidian-gold`/`pure-cobalt` 专属语法高亮，并修复导出 HTML `<pre><code>` 误套行内代码样式的问题。
+  - 补全 Typora 顶栏、侧边栏、搜索框、右键菜单与弹窗 UI 适配，并将固定背景层迁移至 `body::before` 消除滚动重绘；新增克制微动效、`prefers-reduced-motion` 无障碍支持与打印/导出 PDF 浅色优化。
+- **Streamer 流光系列（7 款）**：
+  - 修复 `ember`、`frost`、`matrix`、`sakura`、`sunset`、`indigo` 尾部拷贝自 Nebula 的紫色硬编码 UI 补丁（改为各自配色），修复浅色主题 `sakura`/`sunset` 的 `.md-diagram-panel` 深灰底色与 `mark:hover` 白字不可读问题。
+  - 修复 `#write h2` 动画导致标题文本周期性变暗及无 `max-width: 100%` 溢出问题；移除 `h4`/`h5` 的 `display: flex`、`.md-focus` 编辑抖动及斜体 `-webkit-text-stroke` 中文锯齿，修复 `strong:hover` 光扫尺寸与 `.md-fencescode` 拼写缺陷，合并重复的 `@media print` 并清理全部未使用的 `@keyframes`。
+  - 针对 `visonic-streamer-indigo.css`：补全 Typora 标准根变量、修复源码模式选择器 `#typora-source`、移除浅色系统下误触发的半残浅色覆盖规则与覆盖 H1 动画的 `fadeInUp`，将闲置全屏重绘与胶囊动画优化为仅在合成层/悬停时触发。
+- **Glass 液态玻璃系列（2 款）**：
+  - 修正 CSS 级联顺序，将 UI 打磨与 YAML 留白规则移至 `@supports`、`prefers-reduced-transparency` 与 `@media print` 之前，确保降级与打印模式下玻璃面板完整回退为实色。
+  - 将背景渐变迁移至 `body::before` 消除 `background-attachment: fixed` 滚动重绘；修复 `h3.md-focus` 抖动、`h4`/`h5` 弹性布局与行内代码排除选择器缺陷，清理未使用的 `@keyframes`。
+- **Egoism 液态光影系列（6 款）**：
+  - 移除 `#write::before` 的全屏 `filter: blur(40px)` 改为纯 GPU `translate3d` 位移，大幅降低长文档滚动与待机功耗。
+  - 修复 `Enhanced Polish` 中冲突的大纲高亮与 `.md-diagram-panel` 硬编码灰底，修复 `:not(.md-fences code)` 选择器并补全 `.task-list-item` 复选框支持，将 `@media print` 与 `@media (prefers-reduced-motion: reduce)` 移至末尾以确保生效。
+- **自动化测试**：在 `tests/test_distribution.py` 新增 CSS 语法完整性、无障碍与各系列规范回归测试。
+
 ## [1.5.1] - 2026-11-12
 
 ### 优化与整理 (Documentation & Asset Polish)

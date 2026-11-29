@@ -34,20 +34,11 @@
 
 /* --- 1.1 Liquid Background Shift --- */
 @keyframes liquidBgShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  25% {
-    background-position: 50% 100%;
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    background-position: 100% 50%;
-  }
-  75% {
-    background-position: 50% 0%;
-  }
-  100% {
-    background-position: 0% 50%;
+    transform: translate3d(2%, -1.5%, 0) scale(1.03);
   }
 }
 
@@ -77,16 +68,6 @@
   }
 }
 
-/* --- 1.4 H1 Reflection Pulse --- */
-@keyframes h1ReflectionPulse {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
 /* --- 1.5 H2 Iridescent Border Shift --- */
 @keyframes h2IridescentBorder {
   0% {
@@ -97,26 +78,6 @@
   }
   100% {
     background-position: 0% 0%;
-  }
-}
-
-/* --- 1.6 H2 Glow Breathe --- */
-@keyframes h2GlowBreathe {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(139, 92, 246, 0.1), 0 0 20px rgba(139, 92, 246, 0.03);
-    opacity: 0.6;
-  }
-  25% {
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.2), 0 0 30px rgba(99, 102, 241, 0.06);
-    opacity: 0.75;
-  }
-  50% {
-    box-shadow: 0 0 16px rgba(99, 102, 241, 0.25), 0 0 40px rgba(139, 92, 246, 0.08), 0 0 60px rgba(34, 211, 238, 0.04);
-    opacity: 1;
-  }
-  75% {
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.2), 0 0 30px rgba(99, 102, 241, 0.06);
-    opacity: 0.75;
   }
 }
 
@@ -141,24 +102,6 @@
   }
   100% {
     background-position: 300% center;
-  }
-}
-
-/* --- 1.9 Code Scan Line --- */
-@keyframes codeScanLine {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(2000%);
-    opacity: 0;
   }
 }
 
@@ -206,16 +149,6 @@
   }
 }
 
-/* --- 1.13 Link Underline Liquid Flow --- */
-@keyframes linkUnderlineFlow {
-  0%, 100% {
-    background-position: 0% 100%;
-  }
-  50% {
-    background-position: 100% 100%;
-  }
-}
-
 /* --- 1.14 HR Liquid Flow --- */
 @keyframes hrLiquidFlow {
   0% {
@@ -226,18 +159,6 @@
   }
 }
 
-/* --- 1.15 HR Glow Center --- */
-@keyframes hrGlowCenter {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(0.8);
-  }
-  50% {
-    opacity: 0.8;
-    transform: translate(-50%, -50%) scale(1.2);
-  }
-}
-
 /* --- 1.16 Table Row Liquid Shimmer --- */
 @keyframes rowLiquidShimmer {
   0% {
@@ -245,16 +166,6 @@
   }
   100% {
     background-position: 300% 0;
-  }
-}
-
-/* --- 1.17 Table Header Liquid Gradient --- */
-@keyframes tableHeaderGradient {
-  0%, 100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
   }
 }
 
@@ -308,18 +219,6 @@
   }
   100% {
     background-position: 150% center;
-  }
-}
-
-/* --- 1.21 List Dot Liquid Pulse --- */
-@keyframes listDotPulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 3px rgba(139, 92, 246, 0.4);
-  }
-  50% {
-    transform: scale(1.3);
-    box-shadow: 0 0 8px rgba(139, 92, 246, 0.6), 0 0 16px rgba(99, 102, 241, 0.2);
   }
 }
 
@@ -388,38 +287,6 @@
   }
 }
 
-/* --- 1.27 Fade In Up --- */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- 1.28 Liquid Color Cycle --- */
-@keyframes liquidColorCycle {
-  0%, 100% {
-    filter: hue-rotate(0deg);
-  }
-  50% {
-    filter: hue-rotate(30deg);
-  }
-}
-
-/* --- 1.29 Gentle Float --- */
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
 /* --- 1.30 Focus Glow Ring --- */
 @keyframes focusGlowRing {
   0%, 100% {
@@ -438,6 +305,23 @@
 :root {
   /* --- 2.1 Layout --- */
   --v-max-width: 900px;
+
+  /* --- 2.1b Typora Standard Tokens --- */
+  --bg-color: #0b0d17;
+  --side-bar-bg-color: #0f1120;
+  --text-color: #e2e8f0;
+  --control-text-color: #94a3b8;
+  --primary-color: #8b5cf6;
+  --select-text-bg-color: rgba(139, 92, 246, 0.35);
+  --search-select-bg-color: rgba(34, 211, 238, 0.3);
+  --item-hover-bg-color: rgba(139, 92, 246, 0.1);
+  --item-hover-text-color: #a78bfa;
+  --active-file-bg-color: rgba(139, 92, 246, 0.15);
+  --active-file-border-color: #8b5cf6;
+  --active-file-text-color: #ffffff;
+  --window-border: 1px solid rgba(139, 92, 246, 0.15);
+  --rawblock-edit-panel-bd: rgba(139, 92, 246, 0.2);
+  --mermaid-theme: dark;
 
   /* --- 2.2 Core Background & Foreground --- */
   --bg-primary: #0b0d17;
@@ -633,17 +517,14 @@ body {
 #write::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: -10%;
   pointer-events: none;
   z-index: -2;
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.04), transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.03), transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(34, 211, 238, 0.02), transparent 50%);
-  background-size: 200% 200%, 200% 200%, 200% 200%;
+    radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.045), transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.035), transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(34, 211, 238, 0.025), transparent 50%);
+  will-change: transform;
   animation: liquidBgShift 20s ease-in-out infinite;
 }
 
@@ -664,6 +545,7 @@ body {
 }
 
 /* --- 3.4 Source View --- */
+#typora-source,
 #typora-sourceview {
   color: var(--fg-secondary);
   font-family: var(--font-code);
@@ -777,6 +659,7 @@ body {
 #write h2 {
   font-size: 1.45rem;
   width: fit-content;
+  max-width: 100%;
   margin: 1.5em 0 1em;
   padding: 10px 20px 10px 24px;
   border-radius: var(--radius-lg);
@@ -791,7 +674,6 @@ body {
   border-bottom: 1px solid transparent;
   border-left: none;
   position: relative;
-  animation: h2GlowBreathe 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 /* H2 iridescent left border */
@@ -848,10 +730,14 @@ body {
   animation: h3DropletPulse 3s ease-in-out infinite;
 }
 
-#write h3:hover,
-#write h3.md-focus {
+#write h3:hover {
   color: var(--vi-purple);
   padding-left: 26px;
+  text-shadow: var(--glow-text);
+}
+
+#write h3.md-focus {
+  color: var(--vi-purple);
   text-shadow: var(--glow-text);
 }
 
@@ -863,24 +749,24 @@ body {
 
 /* --- 4.6 H4 — Glowing Diamond --- */
 #write h4 {
+  position: relative;
+  padding-left: 20px;
   margin: 1.2em 0 0.8em;
   font-size: 1.12rem;
-  display: flex;
-  align-items: center;
 }
 
 #write h4::before {
   content: "";
-  margin-right: 12px;
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
   width: 8px;
   height: 8px;
   background: var(--vi-purple);
   border-radius: 2px;
-  transform: rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
   transition: all var(--transition-bounce);
   box-shadow: 0 0 6px var(--glow-primary);
-  flex-shrink: 0;
 }
 
 #write h4:hover,
@@ -892,30 +778,31 @@ body {
 
 #write h4:hover::before,
 #write h4.md-focus::before {
-  transform: rotate(45deg) scale(1.4);
+  transform: translateY(-50%) rotate(45deg) scale(1.4);
   box-shadow: var(--glow-text-intense);
   background: var(--vi-cyan);
 }
 
 /* --- 4.7 H5 — Hollow Ring --- */
 #write h5 {
+  position: relative;
+  padding-left: 20px;
   margin: 1.2em 0 0.8em;
   font-size: 1.05rem;
-  display: flex;
-  align-items: center;
 }
 
 #write h5::before {
   content: "";
-  margin-right: 12px;
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 8px;
   height: 8px;
   border: 1.5px solid var(--vi-purple);
   border-radius: 50%;
   box-sizing: border-box;
   transition: all var(--transition-bounce);
-  flex-shrink: 0;
 }
 
 #write h5:hover,
@@ -930,7 +817,7 @@ body {
   background-color: var(--vi-purple);
   border-color: var(--vi-purple);
   box-shadow: var(--glow-text-intense);
-  transform: scale(1.3);
+  transform: translateY(-50%) scale(1.3);
 }
 
 /* --- 4.8 H6 — Dash Accent --- */
@@ -1211,11 +1098,13 @@ li.md-list-item {
    SECTION 8: TASK LISTS — Liquid Check
    ======================================================================== */
 
-.task-list-item {
+.task-list-item,
+.md-task-list-item {
   position: relative;
 }
 
-.task-list-item input {
+.task-list-item input,
+.md-task-list-item input {
   width: 1.25rem;
   height: 1.25rem;
   display: block;
@@ -1230,7 +1119,8 @@ li.md-list-item {
   z-index: 1;
 }
 
-.task-list-item input::before {
+.task-list-item input::before,
+.md-task-list-item input::before {
   content: ' ';
   display: block;
   width: 1.2rem;
@@ -1242,19 +1132,24 @@ li.md-list-item {
   box-sizing: border-box;
 }
 
-.task-list-item input:hover::before {
+.task-list-item input:hover::before,
+.md-task-list-item input:hover::before {
   border-color: rgba(139, 92, 246, 0.6);
   box-shadow: 0 0 8px rgba(139, 92, 246, 0.15);
 }
 
-.task-list-item input:checked::before {
+.task-list-item input:checked::before,
+.task-list-item input[checked]::before,
+.md-task-list-item input:checked::before,
+.md-task-list-item input[checked]::before {
   border: 1.5px solid var(--vi-purple);
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.15));
   box-shadow: 0 0 10px var(--glow-primary), inset 0 0 6px rgba(139, 92, 246, 0.25);
   animation: taskCheckFill 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
 }
 
-.task-list-item input::after {
+.task-list-item input::after,
+.md-task-list-item input::after {
   content: ' ';
   position: absolute;
   top: 0.325rem;
@@ -1269,13 +1164,17 @@ li.md-list-item {
   transition: all var(--transition-bounce);
 }
 
-.task-list-item input:checked::after {
+.task-list-item input:checked::after,
+.task-list-item input[checked]::after,
+.md-task-list-item input:checked::after,
+.md-task-list-item input[checked]::after {
   opacity: 1;
   transform: rotate(-45deg) scale(1);
   animation: taskCheckRipple 0.8s ease-out;
 }
 
-.task-list-item p {
+.task-list-item p,
+.md-task-list-item p {
   position: relative;
   display: inline;
   -webkit-box-decoration-break: clone;
@@ -1294,7 +1193,10 @@ li.md-list-item {
   text-decoration: none !important;
 }
 
-.task-list-item input:checked + p {
+.task-list-item input:checked + p,
+.task-list-item input[checked] + p,
+.md-task-list-item input:checked + p,
+.md-task-list-item input[checked] + p {
   color: var(--fg-dim);
   opacity: 0.5;
   background-size: 100% 1.5px;
@@ -1381,25 +1283,6 @@ li.md-list-item {
   opacity: 1;
 }
 
-/* --- 9.4 Scan Line Effect --- */
-.md-fences .CodeMirror-vscrollbar::before {
-  content: '';
-  position: absolute;
-  top: 36px;
-  left: 0;
-  right: 0;
-  height: 30px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(139, 92, 246, 0.03),
-    transparent
-  );
-  animation: codeScanLine 8s linear infinite;
-  pointer-events: none;
-  z-index: 5;
-}
-
 /* --- 9.5 CodeMirror Editor Styles --- */
 .CodeMirror-wrap .CodeMirror-scroll {
   overflow-x: auto;
@@ -1467,7 +1350,7 @@ pre.CodeMirror-line {
 }
 
 /* --- 9.7 Inline Code — Liquid Capsule --- */
-#write code:not(.md-fencescode) {
+#write code {
   font-family: var(--font-code);
   font-size: 0.88em;
   letter-spacing: 0.3px;
@@ -1479,16 +1362,29 @@ pre.CodeMirror-line {
   border-radius: var(--radius-md);
   vertical-align: middle;
   transition: all var(--transition-bounce);
-  animation: codeCapsuleShimmer 4s ease-in-out infinite;
 }
 
-#write code:not(.md-fencescode):hover {
+#write code:hover {
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.1));
   color: var(--vi-cyan);
   border-color: var(--vi-purple);
   box-shadow: 0 0 16px rgba(139, 92, 246, 0.15), inset 0 0 8px rgba(139, 92, 246, 0.05);
   transform: scale(1.05);
+  animation: codeCapsuleShimmer 2.5s ease-in-out infinite;
   text-decoration: none;
+}
+
+#write pre code,
+#write .md-fences code {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  vertical-align: baseline !important;
 }
 
 /* --- 9.8 Keyboard Keys --- */
@@ -1633,7 +1529,6 @@ pre.md-meta-block:hover::after {
     0 0 24px rgba(139, 92, 246, 0.06),
     0 4px 20px rgba(0, 0, 0, 0.2),
     inset 0 0 20px rgba(139, 92, 246, 0.02);
-  transform: scale(1.005);
   animation: bqLiquidBorder 5s ease-in-out infinite;
 }
 
@@ -1750,7 +1645,6 @@ pre.md-meta-block:hover::after {
     rgba(139, 92, 246, 0.08)
   );
   background-size: 200% 100%;
-  animation: tableHeaderGradient 6s ease-in-out infinite;
   color: var(--vi-purple);
   font-weight: 700;
   padding: 12px 16px;
@@ -2295,276 +2189,6 @@ span.file-node-title {
 
 
 /* ========================================================================
-   SECTION 23: LIGHT MODE SUPPORT
-   ======================================================================== */
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-primary: #f8f9fc;
-    --bg-secondary: #f0f1f6;
-    --bg-tertiary: #e8eaf0;
-    --bg-elevated: #ffffff;
-    --bg-surface: #f4f5f9;
-    --fg-primary: #1e1b4b;
-    --fg-secondary: #374151;
-    --fg-muted: #6b7280;
-    --fg-dim: #9ca3af;
-
-    --vi-purple: #7c3aed;
-    --vi-indigo: #4f46e5;
-    --vi-cyan: #0891b2;
-    --vi-amber: #d97706;
-
-    --glow-primary: rgba(124, 58, 237, 0.3);
-    --glow-secondary: rgba(79, 70, 229, 0.3);
-    --glow-cyan: rgba(8, 145, 178, 0.3);
-    --glow-amber: rgba(217, 119, 6, 0.3);
-    --glow-soft: rgba(124, 58, 237, 0.04);
-
-    --border-default: rgba(124, 58, 237, 0.15);
-    --border-subtle: rgba(124, 58, 237, 0.08);
-    --border-hover: rgba(124, 58, 237, 0.3);
-    --border-focus: rgba(124, 58, 237, 0.5);
-
-    --surface-panel: rgba(124, 58, 237, 0.03);
-    --surface-panel-hover: rgba(124, 58, 237, 0.06);
-    --surface-blockquote: rgba(124, 58, 237, 0.03);
-    --surface-code: #f0f0f8;
-    --surface-code-gutter: #ececf5;
-    --surface-table-header: rgba(124, 58, 237, 0.06);
-    --surface-table-alt: rgba(124, 58, 237, 0.02);
-    --surface-table-hover: rgba(124, 58, 237, 0.04);
-
-    --selection-bg: rgba(124, 58, 237, 0.2);
-
-    --ac-rd-bg: rgba(239, 68, 68, 0.06);
-    --ac-og-bg: rgba(249, 115, 22, 0.06);
-    --ac-ye-bg: rgba(234, 179, 8, 0.06);
-    --ac-gn-bg: rgba(34, 197, 94, 0.06);
-    --ac-cy-bg: rgba(6, 182, 212, 0.06);
-    --ac-vn-bg: rgba(139, 92, 246, 0.06);
-    --ac-ro-bg: rgba(244, 63, 94, 0.06);
-  }
-
-  #write {
-    color: var(--fg-primary);
-  }
-
-  #write::before {
-    background:
-      radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.03), transparent 60%),
-      radial-gradient(ellipse at 80% 20%, rgba(79, 70, 229, 0.02), transparent 50%);
-  }
-
-  #write p {
-    color: var(--fg-secondary);
-  }
-
-  #write h1 {
-    background: linear-gradient(
-      90deg,
-      #1e1b4b 0%,
-      #6366f1 15%,
-      #1e1b4b 25%,
-      #7c3aed 40%,
-      #1e1b4b 55%,
-      #0891b2 70%,
-      #1e1b4b 85%,
-      #6366f1 100%
-    );
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  #write img {
-    filter: brightness(0.98) contrast(1.02);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
-
-  .cm-s-inner.CodeMirror {
-    background-color: var(--surface-code);
-    color: var(--fg-secondary);
-  }
-
-  .CodeMirror-gutters {
-    background: var(--surface-code-gutter);
-  }
-
-  ::marker {
-    color: var(--vi-purple);
-    text-shadow: none;
-  }
-
-  #typora-sidebar {
-    background-color: var(--bg-secondary);
-  }
-}
-
-
-/* ========================================================================
-   SECTION 24: PRINT STYLES
-   ======================================================================== */
-
-@media print {
-  #write {
-    padding: 0;
-    max-width: 100%;
-  }
-
-  #write::before,
-  #write::after {
-    display: none !important;
-    animation: none !important;
-  }
-
-  #write h1 {
-    background: none !important;
-    -webkit-text-fill-color: #000 !important;
-    color: #000 !important;
-    animation: none !important;
-  }
-
-  #write h1::after {
-    animation: none !important;
-    background: #333 !important;
-    box-shadow: none !important;
-    width: 80px !important;
-  }
-
-  #write h2::before {
-    animation: none !important;
-    background: #6366f1 !important;
-  }
-
-  #write h3::before {
-    animation: none !important;
-  }
-
-  #write blockquote {
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    border: 1px solid #ccc !important;
-    background: #f9f9f9 !important;
-    animation: none !important;
-  }
-
-  #write blockquote::after {
-    display: none !important;
-    animation: none !important;
-  }
-
-  #write blockquote::before {
-    text-shadow: none !important;
-  }
-
-  .md-fences {
-    box-shadow: none !important;
-    border: 1px solid #ccc !important;
-    animation: none !important;
-  }
-
-  .md-fences::after {
-    display: none !important;
-    animation: none !important;
-  }
-
-  #write img {
-    box-shadow: none !important;
-    border: none !important;
-    animation: none !important;
-  }
-
-  #write hr {
-    animation: none !important;
-    background: linear-gradient(90deg, transparent, #999, transparent) !important;
-    opacity: 0.5 !important;
-  }
-
-  #write hr::after {
-    animation: none !important;
-    border-color: #666 !important;
-    box-shadow: none !important;
-  }
-
-  #write mark {
-    animation: none !important;
-    background: rgba(217, 119, 6, 0.25) !important;
-  }
-
-  #write strong {
-    animation: none !important;
-  }
-
-  #write em {
-    animation: none !important;
-  }
-
-  #write a {
-    text-shadow: none !important;
-    animation: none !important;
-    color: #6366f1 !important;
-  }
-
-  #write table {
-    animation: none !important;
-  }
-
-  #write table th {
-    animation: none !important;
-    background: #f0f0f5 !important;
-  }
-
-  #write table tbody tr:hover td,
-  #write table tbody tr:hover td:first-child {
-    animation: none !important;
-    background: inherit !important;
-  }
-
-  code:not(.md-fencescode) {
-    animation: none !important;
-  }
-
-  .task-list-item input::before {
-    animation: none !important;
-  }
-
-  .task-list-item input::after {
-    animation: none !important;
-  }
-
-  body {
-    background: white !important;
-    color: #000 !important;
-  }
-}
-
-
-/* ========================================================================
-   SECTION 25: ACCESSIBILITY & REDUCED MOTION
-   ======================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  #write::before {
-    animation: none !important;
-  }
-
-  #write::after {
-    animation: none !important;
-  }
-}
-
-
-/* ========================================================================
    SECTION 26: FOCUS & KEYBOARD NAVIGATION
    ======================================================================== */
 
@@ -2710,16 +2334,6 @@ span.file-node-title {
    SECTION 29: ADDITIONAL ANIMATION UTILITIES
    ======================================================================== */
 
-/* Smooth appear for all headings */
-#write h1,
-#write h2,
-#write h3,
-#write h4,
-#write h5,
-#write h6 {
-  animation: fadeInUp 0.4s ease-out;
-}
-
 /* Subtle hover lift for block elements */
 #write blockquote:hover,
 #write table:hover,
@@ -2738,121 +2352,38 @@ span.file-node-title {
   transition: all var(--transition-fast);
 }
 
-
-/* ========================================================================
-   SECTION 30: DARK MODE FORCE (for Typora dark mode toggle)
-   ======================================================================== */
-
-html.dark,
-body.dark,
-.theme-dark {
-  --bg-primary: #0b0d17;
-  --bg-secondary: #0f1120;
-  --bg-tertiary: #141729;
-  --bg-elevated: #181b2e;
-  --bg-surface: #1c2035;
-  --fg-primary: #e2e8f0;
-  --fg-secondary: #94a3b8;
-  --fg-muted: #64748b;
-  --fg-dim: #475569;
-
-  --vi-purple: #8b5cf6;
-  --vi-indigo: #6366f1;
-  --vi-cyan: #22d3ee;
-  --vi-amber: #f59e0b;
-
-  --glow-primary: rgba(139, 92, 246, 0.5);
-  --glow-secondary: rgba(99, 102, 241, 0.5);
-  --glow-cyan: rgba(34, 211, 238, 0.5);
-  --glow-soft: rgba(139, 92, 246, 0.08);
-
-  --border-default: rgba(139, 92, 246, 0.12);
-  --border-subtle: rgba(139, 92, 246, 0.06);
-  --border-hover: rgba(139, 92, 246, 0.25);
-  --border-focus: rgba(139, 92, 246, 0.4);
-
-  --surface-panel: rgba(139, 92, 246, 0.03);
-  --surface-panel-hover: rgba(139, 92, 246, 0.06);
-  --surface-blockquote: rgba(139, 92, 246, 0.02);
-  --surface-code: #0d0f1a;
-  --surface-code-gutter: #0d0f1a;
-  --surface-table-header: rgba(139, 92, 246, 0.06);
-  --surface-table-alt: rgba(139, 92, 246, 0.02);
-  --surface-table-hover: rgba(139, 92, 246, 0.05);
-
-  --selection-bg: rgba(139, 92, 246, 0.35);
-  --selection-fg: #ffffff;
-
-  --scrollbar-track: transparent;
-}
-
-
-/*
- * ╔══════════════════════════════════════════════════════════════════════╗
- * ║                                                                      ║
- * ║  Visonic — Streamer · Indigo（靛蓝）                                        ║
- * ║  Premium Dark Theme for Typora                                       ║
- * ║                                                                      ║
- * ║  Animations: 30 liquid light keyframe animations                     ║
- * ║  CSS Variables: 120+ design tokens                                   ║
- * ║  Sections: 30 organized CSS sections                                ║
- * ║                                                                      ║
- * ║  Liquid effects include:                                             ║
- * ║  ✓ Liquid background gradient shift                                 ║
- * ║  ✓ H1 Liquid metal title with flowing gradient                      ║
- * ║  ✓ H2 Iridescent rainbow-shifting border                            ║
- * ║  ✓ H3 Pulsating liquid droplet decoration                           ║
- * ║  ✓ Code block Aurora top bar with multi-color flow                  ║
- * ║  ✓ Code scan line effect                                            ║
- * ║  ✓ Blockquote liquid glass with flowing border & shimmer            ║
- * ║  ✓ Link liquid shine sweep on hover                                 ║
- * ║  ✓ HR liquid flow with diamond spin decoration                      ║
- * ║  ✓ Table liquid surface with row shimmer                            ║
- * ║  ✓ Image iridescent aura on hover                                   ║
- * ║  ✓ Mark/highlight liquid glow animation                             ║
- * ║  ✓ Bold text liquid emboss gradient sweep                           ║
- * ║  ✓ List markers with liquid glow                                    ║
- * ║  ✓ Task checkbox liquid fill & ripple animation                     ║
- * ║  ✓ Inline code liquid capsule with breathing border                 ║
- * ║  ✓ Italic text liquid wave stitch pattern                           ║
- * ║  ✓ Focus glow ring for keyboard navigation                          ║
- * ║                                                                      ║
- * ║  Design quality features:                                            ║
- * ║  ✓ VLOOK-inspired variable system (120+ CSS custom properties)       ║
- * ║  ✓ Glassmorphism on blockquotes, alerts, TOC                        ║
- * ║  ✓ Consistent spacing and typography scale                          ║
- * ║  ✓ Light mode support with adjusted palette                         ║
- * ║  ✓ Print-optimized with animation stripping                         ║
- * ║  ✓ Reduced motion accessibility support                             ║
- * ║  ✓ Responsive adjustments for mobile/tablet                         ║
- * ║  ✓ Keyboard focus indicators                                        ║
- * ║  ✓ Custom scrollbar styling                                         ║
- * ║                                                                      ║
- * ║  © Visonic Themes — Pure CSS, No Dependencies                       ║
- * ║                                                                      ║
- * ╚══════════════════════════════════════════════════════════════════════╝
- */
-
-
 /* --- Typora 1.14.10 Streamer Polish --- */
 #top-titlebar, header {
+  background: rgba(15, 17, 32, 0.88) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.16);
+  color: var(--fg-primary);
+}
+#md-searchpanel {
+  background: rgba(15, 17, 32, 0.94) !important;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.22) !important;
+  color: var(--fg-primary) !important;
+}
+#md-searchpanel input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(139, 92, 246, 0.28) !important;
+  color: var(--fg-primary) !important;
 }
 .outline-item:hover {
   border-radius: 6px;
-  background-color: rgba(167, 139, 250, 0.12);
+  background-color: rgba(139, 92, 246, 0.12);
 }
 .outline-item.active {
   border-radius: 6px;
   font-weight: 600;
-  border-left: 3px solid var(--primary-color, #8b5cf6);
-  background-color: rgba(167, 139, 250, 0.18);
+  border-left: 3px solid var(--vi-purple);
+  background-color: rgba(139, 92, 246, 0.18);
 }
 .md-diagram-panel {
   border-radius: 10px;
-  background-color: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(167, 139, 250, 0.15);
+  background-color: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.18);
   padding: 14px;
   margin: 18px 0;
 }
@@ -2860,11 +2391,29 @@ body.dark,
   border-radius: 8px;
   padding: 8px 14px;
 }
-.dropdown-menu {
+.dropdown-menu,
+.context-menu {
+  background: rgba(24, 27, 46, 0.95) !important;
   border-radius: 8px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.22) !important;
+  color: var(--fg-primary) !important;
+}
+.dropdown-menu > li > a,
+.context-menu > li > a {
+  color: var(--fg-primary) !important;
+}
+.dropdown-menu > li > a:hover,
+.context-menu > li > a:hover,
+.dropdown-menu > .active > a {
+  background: rgba(139, 92, 246, 0.16) !important;
+  color: var(--vi-cyan) !important;
+}
+footer.ty-footer {
+  background: rgba(15, 17, 32, 0.92) !important;
+  border-top: 1px solid rgba(139, 92, 246, 0.14) !important;
+  color: var(--fg-secondary) !important;
 }
 
 /* Extra breathing room for YAML front matter badge */
@@ -2875,4 +2424,74 @@ pre.md-meta-block {
 pre.md-meta-block::after {
   top: 10px !important;
   right: 20px !important;
+}
+
+/* ==================== 无障碍与打印优化 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #1e1b4b !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #write {
+    padding: 0 !important;
+    max-width: 100% !important;
+    color: #1e1b4b !important;
+  }
+  #write::before,
+  #write::after {
+    display: none !important;
+  }
+  #write p, #write li, #write td, #write a {
+    color: #1e1b4b !important;
+  }
+  #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+    color: #1e1b4b !important;
+    background: transparent !important;
+    -webkit-text-fill-color: #1e1b4b !important;
+  }
+  #write h1::after {
+    background: #4f46e5 !important;
+    width: 80px !important;
+  }
+  #write h2::before {
+    background: #6366f1 !important;
+  }
+  #write blockquote,
+  .md-fences,
+  .cm-s-inner.CodeMirror,
+  .CodeMirror-gutters,
+  pre.md-meta-block,
+  .md-toc {
+    background: #f5f3ff !important;
+    color: #1e1b4b !important;
+    border: 1px solid #c7d2fe !important;
+  }
+  #write table th {
+    background: #ede9fe !important;
+    color: #1e1b4b !important;
+  }
+  #write hr {
+    background: linear-gradient(90deg, transparent, #6366f1, transparent) !important;
+  }
 }

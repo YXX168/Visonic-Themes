@@ -18,6 +18,13 @@
 }
 
 @font-face {
+  font-family: "Space Grotesk";
+  src: url("custom-fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("custom-fonts/JetBrainsMono-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -31,28 +38,35 @@
   font-display: swap;
 }
 
+@keyframes synthwaveNeonBreath {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(255, 42, 133, 0.38), inset 0 0 18px rgba(255, 42, 133, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(255, 42, 133, 0.56), inset 0 0 24px rgba(255, 42, 133, 0.24);
+  }
+}
+
 :root {
   --bg-color: #0e081f;
   --side-bar-bg-color: #080414;
   --text-color: #f0e6ff;
+  --control-text-color: #c3b1de;
   --select-text-bg-color: rgba(255, 42, 133, 0.38);
+  --search-select-bg-color: rgba(0, 240, 255, 0.32);
   --item-hover-bg-color: rgba(255, 42, 133, 0.12);
   --item-hover-text-color: #ff2a85;
   --active-file-bg-color: rgba(255, 42, 133, 0.2);
   --active-file-border-color: #00f0ff;
   --active-file-text-color: #ffffff;
   --primary-color: #ff2a85;
+  --window-border: 1px solid rgba(255, 42, 133, 0.28);
+  --rawblock-edit-panel-bd: rgba(255, 42, 133, 0.3);
+  --mermaid-theme: dark;
 }
 
-html, body {
+html {
   background-color: #0e081f !important;
-  background-image: 
-    radial-gradient(ellipse at 50% 100%, rgba(255, 115, 0, 0.22) 0%, rgba(255, 42, 133, 0.18) 35%, transparent 75%),
-    radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
-    linear-gradient(rgba(255, 42, 133, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 42, 133, 0.08) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px !important;
-  background-attachment: fixed !important;
   color: var(--text-color);
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 16px;
@@ -61,13 +75,33 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+body {
+  background: transparent !important;
+  color: var(--text-color);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #0e081f;
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 115, 0, 0.22) 0%, rgba(255, 42, 133, 0.18) 35%, transparent 75%),
+    radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
+    linear-gradient(rgba(255, 42, 133, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 133, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
 content {
   background: transparent !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
 }
 
 #write {
@@ -113,6 +147,7 @@ content {
   border: 2px solid #ff2a85;
   box-shadow: 0 0 25px rgba(255, 42, 133, 0.45), inset 0 0 20px rgba(255, 42, 133, 0.18);
   border-radius: 12px;
+  animation: synthwaveNeonBreath 5.5s ease-in-out infinite;
 }
 
 #write h1::before {
@@ -129,11 +164,13 @@ content {
 #write h1 span {
   background: linear-gradient(180deg, #ffffff 0%, #ff7300 45%, #ff2a85 75%, #b537f2 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 16px rgba(255, 42, 133, 0.6));
 }
 
 #write h2 {
+  display: block;
   font-size: 1.55rem;
   margin: 2em 0 1em;
   padding: 8px 16px;
@@ -141,8 +178,6 @@ content {
   border-left: 4px solid #ff2a85;
   box-shadow: -4px 0 14px rgba(255, 42, 133, 0.7);
   color: #00f0ff;
-  display: flex;
-  align-items: center;
 }
 
 #write h2::before {
@@ -152,14 +187,14 @@ content {
   color: #ffe600;
   margin-right: 12px;
   text-shadow: 0 0 8px #ffe600;
+  vertical-align: baseline;
 }
 
 #write h3 {
+  display: block;
   font-size: 1.25rem;
   margin: 1.6em 0 0.8em;
   color: #ff2a85;
-  display: flex;
-  align-items: center;
 }
 
 #write h3::before {
@@ -168,6 +203,7 @@ content {
   margin-right: 10px;
   font-size: 0.9rem;
   text-shadow: 0 0 8px #00f0ff;
+  vertical-align: baseline;
 }
 
 #write blockquote {
@@ -193,6 +229,7 @@ content {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.92rem;
   line-height: 1.85;
+  color: #f0e6ff;
 }
 
 #write pre.md-fences::before {
@@ -205,9 +242,10 @@ content {
   border-radius: 50%;
   background: #ff2a85;
   box-shadow: 19px 0 0 #ff7300, 38px 0 0 #00f0ff, 0 0 8px #ff2a85, 19px 0 8px #ff7300, 38px 0 8px #00f0ff;
+  pointer-events: none;
 }
 
-#write pre.md-fences[lang]::after {
+#write pre.md-fences[lang]:not([lang=""])::after {
   content: attr(lang);
   position: absolute;
   top: 11px;
@@ -223,6 +261,42 @@ content {
   padding: 2px 10px;
   border-radius: 4px;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+  pointer-events: none;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+  border-left: 2px solid #00f0ff !important;
+  z-index: 3;
+}
+
+.CodeMirror-selected,
+.CodeMirror-selectedtext {
+  background: rgba(255, 42, 133, 0.3) !important;
+}
+
+.CodeMirror-gutters {
+  background: transparent !important;
+  border-right: 1px solid rgba(255, 42, 133, 0.25) !important;
+}
+
+.CodeMirror-linenumber {
+  color: #786494 !important;
+}
+
+.code-tooltip {
+  background: #140b2a !important;
+  border: 1px solid rgba(255, 42, 133, 0.45) !important;
+  color: var(--text-color) !important;
+}
+
+#write pre code,
+#write .md-fences code {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
 }
 
 .cm-s-inner .cm-keyword { color: #ff2a85 !important; font-weight: bold; }
@@ -288,13 +362,20 @@ content {
   color: #00f0ff;
   text-decoration: none;
   border-bottom: 1px dashed #00f0ff;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
 }
 
 #write a:hover {
   color: #ff2a85;
   border-bottom: 1px solid #ff2a85;
   text-shadow: 0 0 12px #ff2a85;
+}
+
+#write img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 42, 133, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 42, 133, 0.2);
 }
 
 #write hr {
@@ -312,6 +393,16 @@ content {
 }
 
 /* Custom Task List Checkboxes */
+.task-list-item input,
+.md-task-list-item input {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none;
+  cursor: pointer;
+}
+
 .task-list-item input:before,
 .md-task-list-item input:before {
   content: "" !important;
@@ -327,11 +418,15 @@ content {
   margin-left: 0 !important;
   box-sizing: border-box !important;
   box-shadow: 0 0 8px rgba(0, 240, 255, 0.4) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .task-list-item input:checked:before,
 .task-list-item input[checked]:before,
-.html-for-mac .task-list-item input:checked:before {
+.md-task-list-item input:checked:before,
+.md-task-list-item input[checked]:before,
+.html-for-mac .task-list-item input:checked:before,
+.html-for-mac .md-task-list-item input:checked:before {
   content: "✓" !important;
   font-size: 11px !important;
   line-height: 14px !important;
@@ -340,6 +435,13 @@ content {
   background-color: #ff2a85 !important;
   border-color: #ff2a85 !important;
   box-shadow: 0 0 12px rgba(255, 42, 133, 0.8) !important;
+}
+
+.task-list-item input:checked + p,
+.md-task-list-item input:checked + p {
+  opacity: 0.6;
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 42, 133, 0.55);
 }
 
 /* ==================== YAML Front Matter / Meta Block ==================== */
@@ -357,7 +459,7 @@ content {
   line-height: 1.85;
   color: #eedaff !important;
   white-space: pre-wrap;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 #write pre.md-meta-block::after {
@@ -423,4 +525,162 @@ content {
   margin-top: 3em;
   padding-top: 1.5em;
   color: #a494ba;
+}
+
+/* ==================== Typora UI Chrome ==================== */
+#typora-sidebar,
+.sidebar-content {
+  background-color: var(--side-bar-bg-color) !important;
+  color: var(--text-color);
+  border-right: 1px solid rgba(255, 42, 133, 0.22) !important;
+}
+
+.outline-item:hover {
+  background: var(--item-hover-bg-color) !important;
+  color: #ff2a85 !important;
+  border-radius: 4px;
+}
+
+.outline-item.active {
+  color: #00f0ff !important;
+  font-weight: 700 !important;
+}
+
+#top-titlebar,
+header {
+  background: rgba(14, 8, 31, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 42, 133, 0.25);
+  color: var(--text-color);
+}
+
+#md-searchpanel {
+  background: rgba(14, 8, 31, 0.94) !important;
+  border-bottom: 1px solid rgba(255, 42, 133, 0.3) !important;
+  color: var(--text-color) !important;
+}
+
+#md-searchpanel input {
+  background: #140b2a !important;
+  border: 1px solid rgba(255, 42, 133, 0.45) !important;
+  color: #ffffff !important;
+}
+
+#typora-quick-open {
+  background: #140b2a !important;
+  border: 1px solid rgba(255, 42, 133, 0.4) !important;
+  color: var(--text-color) !important;
+}
+
+.dropdown-menu,
+.context-menu {
+  background: rgba(14, 8, 31, 0.96) !important;
+  border: 1px solid rgba(255, 42, 133, 0.35) !important;
+  color: var(--text-color) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75) !important;
+}
+
+.dropdown-menu > li > a,
+.context-menu > li > a {
+  color: var(--text-color) !important;
+}
+
+.dropdown-menu > li > a:hover,
+.context-menu > li > a:hover,
+.dropdown-menu > .active > a {
+  background: rgba(255, 42, 133, 0.18) !important;
+  color: #00f0ff !important;
+}
+
+.modal-content {
+  background: #140b2a !important;
+  border: 1px solid rgba(255, 42, 133, 0.35) !important;
+  color: var(--text-color) !important;
+}
+
+footer.ty-footer {
+  background: rgba(8, 4, 20, 0.92) !important;
+  border-top: 1px solid rgba(255, 42, 133, 0.2) !important;
+  color: #a494ba !important;
+}
+
+.md-diagram-panel {
+  background: rgba(14, 8, 31, 0.85) !important;
+  border: 1px solid rgba(255, 42, 133, 0.35) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+}
+
+.md-math-block {
+  background: rgba(14, 8, 31, 0.72);
+  border: 1px solid rgba(255, 42, 133, 0.25);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+::selection {
+  background: var(--select-text-bg-color);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #1f1630 !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #write {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 {
+    color: #1f1630 !important;
+    background: transparent !important;
+  }
+  #write h1 span {
+    background: none !important;
+    -webkit-text-fill-color: #1f1630 !important;
+    filter: none !important;
+  }
+  #write blockquote,
+  #write pre.md-fences,
+  #write pre.md-meta-block,
+  #write .md-toc,
+  #write table {
+    background: #faf7ff !important;
+    color: #1f1630 !important;
+    border-color: #d8c8f0 !important;
+  }
+  #write table th {
+    background: #f1e9fc !important;
+    color: #1f1630 !important;
+  }
+  #write table td,
+  #write a {
+    color: #1f1630 !important;
+  }
 }

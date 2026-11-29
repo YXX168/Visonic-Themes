@@ -42,12 +42,6 @@
   50% { border-color: rgba(255, 255, 255, 0.95); }
 }
 
-/* 链接下划线扫光 */
-@keyframes linkSweep {
-  0% { background-position: -100% center; }
-  100% { background-position: 200% center; }
-}
-
 /* HR 液态流动 */
 @keyframes hrFlow {
   0% { background-position: 0% center; }
@@ -65,12 +59,6 @@
   0% { box-shadow: 0 0 0 0 rgba(40, 104, 216, 0.30); }
   50% { box-shadow: 0 0 0 5px rgba(40, 104, 216, 0.12); }
   100% { box-shadow: 0 0 0 10px rgba(40, 104, 216, 0); }
-}
-
-/* mark 高亮液态扩展 */
-@keyframes markSpread {
-  0% { background-size: 0% 100%; }
-  100% { background-size: 100% 100%; }
 }
 
 /* ==================== 根变量 ==================== */
@@ -144,17 +132,27 @@
 /* ==================== 基础 ==================== */
 html {
   font-size: 16px;
+  background-color: var(--bg-color);
 }
 
-/* 环境层：大范围低饱和径向渐变，色彩留在边缘 */
 body {
+  background: transparent;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 环境层：固定伪元素避免滚动重绘，色彩留在边缘 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
   background:
     radial-gradient(70rem 45rem at -8% 6%, var(--env-warm), transparent 55%),
     radial-gradient(70rem 44rem at 108% 9%, var(--env-cool), transparent 58%),
     var(--bg-color);
-  background-attachment: fixed;
-  color: var(--text-color);
-  -webkit-font-smoothing: antialiased;
 }
 
 #write {
@@ -319,10 +317,13 @@ body {
   opacity: 0.85;
 }
 
-#write h3:hover,
-#write h3.md-focus {
+#write h3:hover {
   color: var(--primary-color);
   padding-left: 24px;
+}
+
+#write h3.md-focus {
+  color: var(--primary-color);
 }
 
 #write h3:hover::before,
@@ -334,16 +335,18 @@ body {
 
 /* ==================== H4 - 玻璃实心圆点 ==================== */
 #write h4 {
+  position: relative;
+  padding-left: 20px;
   margin: 1.2em 0;
   font-size: 1.15rem;
-  display: flex;
-  align-items: center;
 }
 
 #write h4::before {
   content: "";
-  margin-right: 10px;
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -360,22 +363,24 @@ body {
 
 #write h4:hover::before,
 #write h4.md-focus::before {
-  transform: scale(1.35);
+  transform: translateY(-50%) scale(1.35);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 12px rgba(40, 104, 216, 0.4);
 }
 
 /* ==================== H5 - 玻璃空心环 ==================== */
 #write h5 {
+  position: relative;
+  padding-left: 20px;
   margin: 1.2em 0;
   font-size: 1.1rem;
-  display: flex;
-  align-items: center;
 }
 
 #write h5::before {
   content: "";
-  margin-right: 10px;
-  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -395,7 +400,7 @@ body {
 #write h5.md-focus::before {
   background: var(--primary-color);
   box-shadow: 0 0 10px rgba(40, 104, 216, 0.35);
-  transform: scale(1.25);
+  transform: translateY(-50%) scale(1.25);
 }
 
 /* ==================== H6 - 细线横杠 ==================== */
@@ -543,11 +548,13 @@ li.md-list-item {
 }
 
 /* ==================== 任务列表 ==================== */
-.task-list-item {
+.task-list-item,
+.md-task-list-item {
   position: relative;
 }
 
-.task-list-item input {
+.task-list-item input,
+.md-task-list-item input {
   width: 1.25rem;
   height: 1.25rem;
   display: block;
@@ -562,7 +569,8 @@ li.md-list-item {
   z-index: 1;
 }
 
-.task-list-item input::before {
+.task-list-item input::before,
+.md-task-list-item input::before {
   content: ' ';
   display: block;
   width: 1.2rem;
@@ -575,14 +583,18 @@ li.md-list-item {
   box-sizing: border-box;
 }
 
-.task-list-item input:checked::before {
+.task-list-item input:checked::before,
+.task-list-item input[checked]::before,
+.md-task-list-item input:checked::before,
+.md-task-list-item input[checked]::before {
   border: 1px solid var(--primary-color);
   background: linear-gradient(145deg, var(--secondary-color), var(--primary-color));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 8px rgba(40, 104, 216, 0.35);
   animation: taskRipple 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
 }
 
-.task-list-item input::after {
+.task-list-item input::after,
+.md-task-list-item input::after {
   content: ' ';
   position: absolute;
   top: 0.325rem;
@@ -597,12 +609,16 @@ li.md-list-item {
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.4);
 }
 
-.task-list-item input:checked::after {
+.task-list-item input:checked::after,
+.task-list-item input[checked]::after,
+.md-task-list-item input:checked::after,
+.md-task-list-item input[checked]::after {
   opacity: 1;
   transform: rotate(-45deg) scale(1);
 }
 
-.task-list-item p {
+.task-list-item p,
+.md-task-list-item p {
   position: relative;
   display: inline;
   -webkit-box-decoration-break: clone;
@@ -615,7 +631,10 @@ li.md-list-item {
   text-decoration: none !important;
 }
 
-.task-list-item input:checked + p {
+.task-list-item input:checked + p,
+.task-list-item input[checked] + p,
+.md-task-list-item input:checked + p,
+.md-task-list-item input[checked] + p {
   color: #7d8ba1;
   opacity: 0.6;
   background-size: 100% 1.5px;
@@ -810,7 +829,7 @@ pre.md-meta-block:hover::after {
 }
 
 /* ==================== 行内代码 - 玻璃控件 ==================== */
-#write code:not(.md-fencescode) {
+#write code {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: 0.9em;
   letter-spacing: 0.3px;
@@ -825,13 +844,25 @@ pre.md-meta-block:hover::after {
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-#write code:not(.md-fencescode):hover {
+#write code:hover {
   background: linear-gradient(145deg, var(--secondary-color), var(--primary-color));
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.6);
   box-shadow: 0 0 14px rgba(40, 104, 216, 0.35);
   transform: scale(1.05);
   text-decoration: none;
+}
+
+#write pre code,
+#write .md-fences code {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  vertical-align: baseline !important;
 }
 
 /* ==================== 代码块 - 玻璃面板 ==================== */
@@ -1193,7 +1224,6 @@ pre.CodeMirror-line {
   padding: 14px 16px;
   margin: 14px 0;
   border-radius: 14px;
-  border: none;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -1396,12 +1426,14 @@ span.file-node-title {
   box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px rgba(40, 104, 216, 0.55);
 }
 
-.task-list-item input:focus-visible::before {
+.task-list-item input:focus-visible::before,
+.md-task-list-item input:focus-visible::before {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 3px rgba(40, 104, 216, 0.40);
 }
 
 /* 未勾选任务框悬停提示 */
-.task-list-item input:hover::before {
+.task-list-item input:hover::before,
+.md-task-list-item input:hover::before {
   border-color: var(--primary-color);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.72));
 }
@@ -1419,106 +1451,6 @@ span.file-node-title {
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   color: var(--text-color);
-}
-
-/* ==================== 渐进增强与无障碍 ==================== */
-
-/* 不支持 backdrop-filter 时使用实色底，页面必须照样成立 */
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  #write h2,
-  #write blockquote,
-  .md-fences,
-  #write table,
-  .md-toc,
-  .md-alert,
-  #typora-sidebar {
-    background: #f8fbff;
-    box-shadow: 0 4px 16px rgba(55, 83, 118, 0.10);
-  }
-}
-
-/* 系统开启"减少透明度"时提高覆盖，回到实色 */
-@media (prefers-reduced-transparency: reduce) {
-  #write h2,
-  #write blockquote,
-  .md-fences,
-  #write table,
-  .md-toc,
-  .md-alert,
-  #typora-sidebar,
-  pre.md-meta-block {
-    background: #ffffff;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* 系统开启"提高对比度"时加强边界 */
-@media (prefers-contrast: more) {
-  #write h2,
-  #write blockquote,
-  .md-fences,
-  #write table,
-  .md-toc,
-  .md-alert {
-    border-color: #596f8e;
-  }
-}
-
-/* 尊重系统"减少动态效果"设置：关闭所有动画与过渡 */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* 打印/导出 PDF 时冻结所有动画与过渡，玻璃转实色 */
-@media print {
-  body {
-    background: #ffffff;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  #write h2,
-  #write blockquote,
-  .md-fences,
-  #write table,
-  .md-toc,
-  .md-alert,
-  pre.md-meta-block {
-    background: #ffffff;
-    border: 1px solid #d5dde8;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  #write table th {
-    background: #eef3fa;
-    border-bottom: 1px solid #d5dde8;
-  }
-  #write table td {
-    border-bottom: 1px solid #e4eaf2;
-    border-right: 1px solid #eef2f7;
-  }
-  #write img {
-    border-color: #d5dde8;
-    box-shadow: none;
-  }
-  #write kbd {
-    border: 1px solid #c9d4e2;
-    border-bottom-width: 2px;
-    box-shadow: none;
-    background: #f2f5f9;
-  }
 }
 
 /* ==================== Typora 1.14.10+ Unibody & Modern UI 集成打磨 ==================== */
@@ -1719,4 +1651,121 @@ pre.md-meta-block {
 pre.md-meta-block::after {
   top: 10px !important;
   right: 20px !important;
+}
+
+/* ==================== 渐进增强与无障碍 ==================== */
+
+/* 不支持 backdrop-filter 时使用实色底，页面必须照样成立 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  #write h2,
+  #write blockquote,
+  .md-fences,
+  #write table,
+  .md-toc,
+  .md-alert,
+  #typora-sidebar {
+    background: #f8fbff;
+    box-shadow: 0 4px 16px rgba(55, 83, 118, 0.10);
+  }
+}
+
+/* 系统开启"减少透明度"时提高覆盖，回到实色 */
+@media (prefers-reduced-transparency: reduce) {
+  #write h2,
+  #write blockquote,
+  .md-fences,
+  #write table,
+  .md-toc,
+  .md-alert,
+  #typora-sidebar,
+  pre.md-meta-block,
+  .md-diagram-panel,
+  .md-math-block,
+  .md-fences[lang="mermaid"],
+  #top-titlebar,
+  header,
+  footer.ty-footer {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #top-titlebar,
+  header,
+  footer.ty-footer {
+    background: #f7f9fc !important;
+  }
+}
+
+/* 系统开启"提高对比度"时加强边界 */
+@media (prefers-contrast: more) {
+  #write h2,
+  #write blockquote,
+  .md-fences,
+  #write table,
+  .md-toc,
+  .md-alert {
+    border-color: #596f8e;
+  }
+}
+
+/* 尊重系统"减少动态效果"设置：关闭所有动画与过渡 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 打印/导出 PDF 时冻结所有动画与过渡，玻璃转实色 */
+@media print {
+  html, body {
+    background: #ffffff;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #write h2,
+  #write blockquote,
+  .md-fences,
+  #write table,
+  .md-toc,
+  .md-alert,
+  body::before {
+    display: none !important;
+  }
+  pre.md-meta-block,
+  .md-diagram-panel,
+  .md-math-block,
+  .md-fences[lang="mermaid"] {
+    background: #ffffff !important;
+    border: 1px solid #d5dde8;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #write table th {
+    background: #eef3fa;
+    border-bottom: 1px solid #d5dde8;
+  }
+  #write table td {
+    border-bottom: 1px solid #e4eaf2;
+    border-right: 1px solid #eef2f7;
+  }
+  #write img {
+    border-color: #d5dde8;
+    box-shadow: none;
+  }
+  #write kbd {
+    border: 1px solid #c9d4e2;
+    border-bottom-width: 2px;
+    box-shadow: none;
+    background: #f2f5f9;
+  }
 }

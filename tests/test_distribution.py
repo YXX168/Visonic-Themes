@@ -89,6 +89,72 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('Missing custom-fonts', result.stderr)
         self.assertFalse(target.exists())
 
+    def test_css_quality_and_accessibility_invariants(self):
+        css_keywords = {
+            'none', 'infinite', 'normal', 'reverse', 'alternate', 'alternate-reverse',
+            'forwards', 'backwards', 'both', 'running', 'paused', 'ease', 'ease-in',
+            'ease-out', 'ease-in-out', 'linear', 'step-start', 'step-end', 'initial',
+            'inherit', 'unset', 'revert', '!important'
+        }
+        masterpiece = {
+            'cyberpunk-neon.css', 'kyoto-paper.css', 'obsidian-gold.css',
+            'pure-cobalt.css', 'spatial-aurora.css', 'synthwave-retro.css'
+        }
+        non_nebula_streamers = {
+            'visonic-streamer-ember.css', 'visonic-streamer-frost.css',
+            'visonic-streamer-matrix.css', 'visonic-streamer-sakura.css',
+            'visonic-streamer-sunset.css'
+        }
+
+        theme_files = sorted((ROOT / 'themes').glob('*.css'))
+        self.assertEqual(len(theme_files), 21)
+
+        for path in theme_files:
+            name = path.name
+            raw = path.read_text(encoding='utf-8')
+            clean = re.sub(r'/\*.*?\*/', '', raw, flags=re.S)
+
+            # 1. Balanced braces across full file
+            self.assertEqual(clean.count('{'), clean.count('}'), f'{name}: unbalanced braces')
+
+            # 2. Accessibility & print rules present
+            self.assertIn('prefers-reduced-motion', clean, f'{name}: missing prefers-reduced-motion')
+            self.assertIn('@media print', clean, f'{name}: missing @media print')
+
+            # 3. No broken `content { ... left: 0` or `display: flex` on headings
+            self.assertIsNone(re.search(r'(?m)^\s*content\s*\{[^}]*left\s*:\s*0', clean), f'{name}: content left:0 override')
+            self.assertIsNone(re.search(r'#write\s+h[1-6][^{]*\{[^}]*display\s*:\s*flex', clean), f'{name}: display:flex on heading')
+
+            # 4. Keyframe integrity (check Visonic layer for Egoism; full file for others)
+            check_text = '\n'.join(raw.splitlines()[1:]) if name.startswith('visonic-egoism-') else raw
+            check_clean = re.sub(r'/\*.*?\*/', '', check_text, flags=re.S)
+            kf_defined = set(re.findall(r'@(?:-[a-z]+-)?keyframes\s+([A-Za-z0-9_-]+)', check_clean))
+            used = set()
+            for m in re.finditer(r'animation-name\s*:\s*([^;{}]+)', check_clean):
+                for part in m.group(1).split(','):
+                    tok = part.strip().split()[0] if part.strip() else ''
+                    if tok and tok not in css_keywords:
+                        used.add(tok.replace('!important', ''))
+            for m in re.finditer(r'(?<![a-z-])animation\s*:\s*([^;{}]+)', check_clean):
+                val = re.sub(r'cubic-bezier\([^)]*\)|steps\([^)]*\)', '', m.group(1))
+                for part in val.split(','):
+                    for tok in part.strip().split():
+                        tok_clean = tok.replace('!important', '')
+                        if not tok_clean or tok_clean in css_keywords or re.match(r'^-?[\d.]+(m?s)?$', tok_clean):
+                            continue
+                        used.add(tok_clean)
+            self.assertEqual(used - kf_defined, set(), f'{name}: undefined keyframes {used - kf_defined}')
+            self.assertEqual(kf_defined - used, set(), f'{name}: unused keyframes {kf_defined - used}')
+
+            # 5. Non-Nebula Streamers must not retain Nebula purple polish remnants
+            if name in non_nebula_streamers:
+                self.assertNotIn('rgba(167, 139, 250', clean, f'{name}: stale Nebula purple remnant')
+
+            # 6. Masterpiece invariants
+            if name in masterpiece:
+                self.assertIn('.CodeMirror-cursor', clean, f'{name}: missing .CodeMirror-cursor')
+                self.assertIn('.md-task-list-item input:checked:before', clean, f'{name}: missing .md-task-list-item checked rule')
+
 
 if __name__ == '__main__':
     unittest.main()
